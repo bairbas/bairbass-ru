@@ -316,6 +316,21 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
       });
+
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var src = (params.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 24);
+        if (src) {
+          sessionStorage.setItem('bairbass_utm_source', src);
+        } else {
+          src = sessionStorage.getItem('bairbass_utm_source') || 'site';
+        }
+        document.querySelectorAll('a[href*="t.me/AssistBair_bot?start="]').forEach(function (a) {
+          if (a.href.indexOf('__') === -1) {
+            a.href = a.href + '__' + src;
+          }
+        });
+      } catch (e) {}
     })();
   </script>
 </body>
