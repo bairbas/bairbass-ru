@@ -604,6 +604,12 @@
           });
         });
       });
+
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var src = (params.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 24);
+        if (src) sessionStorage.setItem('bairbass_utm_source', src);
+      } catch (e) {}
     })();
   </script>
 </body>
