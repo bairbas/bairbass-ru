@@ -605,7 +605,32 @@
       try {
         var params = new URLSearchParams(window.location.search);
         var src = (params.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 24);
-        if (src) sessionStorage.setItem('bairbass_utm_source', src);
+        if (src) {
+          sessionStorage.setItem('bairbass_utm_source', src);
+        } else {
+          src = sessionStorage.getItem('bairbass_utm_source') || 'hub';
+        }
+        function sendGoal(name) {
+          try {
+            if (typeof window.ym === 'function') {
+              window.ym(115248136, 'reachGoal', name, { utm_source: src });
+            }
+          } catch (e) {}
+        }
+        document.querySelectorAll('a[href*="traffic/"]').forEach(function (a) {
+          a.addEventListener('click', function () { sendGoal('click_hub_to_traffic'); });
+        });
+        document.querySelectorAll('a[href*="t.me/AssistBair_bot?start="]').forEach(function (a) {
+          if (a.href.indexOf('__') === -1) {
+            a.href = a.href + '__' + src;
+          }
+          a.addEventListener('click', function () {
+            if (a.href.indexOf('buy_fon') !== -1) sendGoal('click_buy_fon');
+            else if (a.href.indexOf('buy_gg') !== -1) sendGoal('click_buy_gg');
+            else if (a.href.indexOf('buy_carousel') !== -1) sendGoal('click_buy_carousel');
+            else if (a.href.indexOf('buy_bundle') !== -1) sendGoal('click_buy_bundle');
+          });
+        });
       } catch (e) {}
     })();
   </script>
