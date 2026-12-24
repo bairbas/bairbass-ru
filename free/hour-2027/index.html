@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Калькулятор реальной ставки часа и потерь на рутину 2027 - Баир Очиров</title>
-  <meta name="description" content="Бесплатный калькулятор реальной стоимости рабочего часа для фрилансеров, самозанятых и экспертов в 2027 году с расчётом потерь на ручной контент и рутину.">
+  <title>Сколько дней в году съедает рутина и сколько стоит твой час - Баир Очиров</title>
+  <meta name="description" content="Бесплатный калькулятор за 30 секунд: сколько полных рабочих дней и денег за год сгорает на неоплачиваемую рутину и какова реальная цена твоего платного часа.">
   <link rel="icon" type="image/png" href="../../assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,8 +33,8 @@
       </a>
       <nav class="nav-links" aria-label="Навигация">
         <a href="../../">На главную</a>
-        <a href="../plan-2027/">Планер 2027</a>
-        <a href="../model/">Модель продукта</a>
+        <a href="../plan-2027/">План 2027</a>
+        <a href="../ai-kit/">ИИ-набор</a>
         <a href="../../traffic/" class="track-traffic">Система контента</a>
       </nav>
     </div>
@@ -43,24 +43,24 @@
   <main>
     <div class="wrap">
       <section class="tool-hero">
-        <span class="eyebrow">Бесплатный инструмент · Ставка часа 2027</span>
-        <h1>Сколько на самом деле стоит твой час в 2027 и сколько денег съедает ручная рутина</h1>
-        <p>Большинство экспертов и фрилансеров делят желаемый доход на все часы в месяце и занижают свой чек в полтора раза. Этот калькулятор учитывает отпуск, налоговую нагрузку и часы на неоплачиваемую рутину вроде монтажа и переписок.</p>
+        <span class="eyebrow">Бесплатный инструмент · Ставка часа</span>
+        <h1>Сколько дней жизни съедает рутина и сколько на самом деле стоит твой час</h1>
+        <p>Многие делят доход на все часы месяца и не замечают, сколько времени уходит впустую. Подвигай ползунки ниже - увидишь за 30 секунд, сколько полных рабочих дней в году сгорает на бесплатную рутину и сколько реально стоит твой платный час.</p>
       </section>
 
       <section class="tool-section">
         <div class="calc-grid">
           <div class="panel-card">
-            <h2 class="panel-title">1. Твои реальные условия работы</h2>
+            <h2 class="panel-title">1. Как устроена твоя рабочая неделя</h2>
 
             <div class="field-group">
               <div class="field-top">
-                <label class="field-label" for="netTarget">Желаемый чистый доход в месяц</label>
+                <label class="field-label" for="netTarget">Твой доход или цель на руки в месяц</label>
                 <span class="field-val" id="netTargetVal">250 000 ₽</span>
               </div>
               <input class="range-input" id="netTarget" type="range" min="60000" max="1000000" step="10000" value="250000">
               <div class="preset-row" data-target="netTarget">
-                <button type="button" class="preset-btn" data-val="150000">150 000 ₽</button>
+                <button type="button" class="preset-btn" data-val="120000">120 000 ₽</button>
                 <button type="button" class="preset-btn active" data-val="250000">250 000 ₽</button>
                 <button type="button" class="preset-btn" data-val="400000">400 000 ₽</button>
               </div>
@@ -88,7 +88,7 @@
                 <span class="field-val" id="routineHoursVal">10 ч/нед</span>
               </div>
               <input class="range-input" id="routineHours" type="range" min="0" max="30" step="1" value="10">
-              <div class="field-hint">Съёмки, монтаж видео, оформление постов, переписки, админка.</div>
+              <div class="field-hint">Соцсети, ручной монтаж, оформление постов, переписки и админка.</div>
             </div>
 
             <div class="field-group">
@@ -98,54 +98,38 @@
               </div>
               <input class="range-input" id="vacWeeks" type="range" min="0" max="10" step="1" value="4">
             </div>
-
-            <div class="field-group">
-              <div class="field-top">
-                <label class="field-label" for="taxRate">Налоги и постоянные расходы</label>
-                <span class="field-val" id="taxRateVal">8% · 15 000 ₽</span>
-              </div>
-              <div class="input-row">
-                <select class="select-input" id="taxRate">
-                  <option value="0.04">НПД 4%</option>
-                  <option value="0.08" selected>НПД с комиссией (8%)</option>
-                  <option value="0.10">ИП УСН 10%</option>
-                  <option value="0.15">Нагрузка 15%</option>
-                </select>
-                <input class="num-input" id="bizExp" type="number" min="0" max="300000" step="1000" value="15000" aria-label="Расходы в месяц">
-              </div>
-            </div>
           </div>
 
           <div class="panel-card dark">
-            <h2 class="panel-title">2. Честная стоимость твоего времени</h2>
+            <h2 class="panel-title">2. Честная картина твоего времени</h2>
 
             <div class="kpi-main">
-              <div class="kpi-kicker">Минимальная ставка платного часа в 2027</div>
-              <div class="kpi-big" id="realRate">2 880 ₽/ч</div>
-              <div class="kpi-sub" id="rateCompare">На 44% выше, чем «наивный» расчёт без рутины и отпуска</div>
+              <div class="kpi-kicker">Сгорает на рутину за год</div>
+              <div class="kpi-big" id="routineDays">69 рабочих дней</div>
+              <div class="kpi-sub" id="routineMonths">Это примерно 3,2 полноценных рабочих месяца впустую</div>
             </div>
 
             <div class="kpi-grid">
               <div class="kpi-box">
-                <div class="kpi-box-label">Сгорает на рутине в месяц</div>
-                <div class="kpi-box-val" id="routineMonth">115 200 ₽</div>
+                <div class="kpi-box-label">Потери на рутине за год</div>
+                <div class="kpi-box-val" id="routineYear">1 200 000 ₽</div>
               </div>
               <div class="kpi-box">
-                <div class="kpi-box-label">Сгорает на рутине за год</div>
-                <div class="kpi-box-val" id="routineYear">1 382 400 ₽</div>
+                <div class="kpi-box-label">Потери в месяц</div>
+                <div class="kpi-box-val" id="routineMonth">100 000 ₽</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-box-label">Реальная цена платного часа</div>
+                <div class="kpi-box-val" id="realRate">2 500 ₽/ч</div>
               </div>
               <div class="kpi-box">
                 <div class="kpi-box-label">Платных часов в месяц</div>
                 <div class="kpi-box-val" id="billableMonth">100 ч</div>
               </div>
-              <div class="kpi-box">
-                <div class="kpi-box-label">Полных рабочих дней на рутину в год</div>
-                <div class="kpi-box-val" id="routineDays">69 дней</div>
-              </div>
             </div>
 
             <div class="verdict-box" id="hourVerdict">
-              Каждый месяц ты отдаёшь рутине около 40 часов. Если переложить хотя бы половину этой работы на ИИ-шаблоны, ты вернёшь 20 часов в месяц на клиентов или отдых.
+              На рутину уходит 40 часов каждый месяц. Любая задача дешевле 2 500 ₽/ч, которую ты делаешь руками, съедает твоё время и не даёт расти доходу.
             </div>
           </div>
         </div>
@@ -153,8 +137,8 @@
         <div class="prompt-card">
           <div class="prompt-head">
             <div>
-              <h2 class="panel-title" style="margin-bottom: 4px;">3. Промпт ИИ-аудита рабочей недели (с твоей ставкой часа)</h2>
-              <p style="font-size: 14.5px; color: var(--ink-2);">Скопируй промпт в ChatGPT, перечисли свои типичные задачи за неделю - и он рассортирует, что убрать, что делегировать ИИ, а что оставить себе.</p>
+              <h2 class="panel-title" style="margin-bottom: 4px;">3. Промпт ИИ-аудита недели (с твоей реальной ставкой часа)</h2>
+              <p style="font-size: 14.5px; color: var(--ink-2);">Скопируй промпт в ChatGPT, напиши список обычных дел за неделю - и он разложит, что убрать, что отдать нейросетям, а что оставить себе.</p>
             </div>
             <button type="button" class="btn btn-primary" id="copyPromptBtn">Скопировать промпт</button>
           </div>
@@ -164,8 +148,8 @@
 
         <div class="bridge-card">
           <div class="bridge-copy">
-            <h2>Если главная рутина недели - ручной выпуск контента</h2>
-            <p>На этой странице я показал, как перевёл выпуск 60 фоновых Reels, 12 монтажей говорящей головы и 12 каруселей в месяц на готовые пакеты для ChatGPT Codex на Mac и Windows.</p>
+            <h2>Если главная утечка недели - ручной выпуск контента</h2>
+            <p>На отдельной странице сайта я разобрал, как перевёл выпуск 60 фоновых Reels, 12 монтажей говорящей головы и 12 каруселей в месяц на готовые пакеты для ChatGPT Codex на Mac и Windows.</p>
           </div>
           <a class="btn btn-noir track-traffic" href="../../traffic/">Открыть разбор системы</a>
         </div>
@@ -173,15 +157,15 @@
         <div class="tools-nav-bar" aria-label="Другие бесплатные инструменты">
           <a class="tool-mini-link" href="../plan-2027/">
             <div class="tool-mini-tag">Инструмент 1</div>
-            <div class="tool-mini-title">ИИ-планер 2027: доход по кварталам</div>
+            <div class="tool-mini-title">Рабочая тетрадь: план на 2027 год</div>
           </a>
           <a class="tool-mini-link current" href="../hour-2027/">
             <div class="tool-mini-tag">Инструмент 2</div>
             <div class="tool-mini-title">Реальная ставка часа и потери на рутину</div>
           </a>
-          <a class="tool-mini-link" href="../model/">
+          <a class="tool-mini-link" href="../ai-kit/">
             <div class="tool-mini-tag">Инструмент 3</div>
-            <div class="tool-mini-title">Калькулятор модели мини-продукта</div>
+            <div class="tool-mini-title">ИИ-набор: 5 промптов под профессию</div>
           </a>
         </div>
       </section>
@@ -237,9 +221,16 @@
       var hoursEl = document.getElementById('workHours');
       var routineEl = document.getElementById('routineHours');
       var vacEl = document.getElementById('vacWeeks');
-      var taxEl = document.getElementById('taxRate');
-      var expEl = document.getElementById('bizExp');
       var promptBox = document.getElementById('promptBox');
+
+      function dayWord(n) {
+        var mod100 = n % 100;
+        var mod10 = n % 10;
+        if (mod100 >= 11 && mod100 <= 14) return 'рабочих дней';
+        if (mod10 === 1) return 'рабочий день';
+        if (mod10 >= 2 && mod10 <= 4) return 'рабочих дня';
+        return 'рабочих дней';
+      }
 
       function recalc() {
         var net = Math.max(20000, Number(netEl.value) || 0);
@@ -248,21 +239,18 @@
         var totalWeek = days * hDay;
         var routine = Math.min(totalWeek - 2, Math.max(0, Number(routineEl.value) || 0));
         var vac = Math.min(20, Math.max(0, Number(vacEl.value) || 0));
-        var tax = Number(taxEl.value) || 0.08;
-        var exp = Math.max(0, Number(expEl.value) || 0);
 
         document.getElementById('netTargetVal').textContent = fmt(net) + ' ₽';
         document.getElementById('workDaysVal').textContent = days + ' дн/нед';
         document.getElementById('workHoursVal').textContent = hDay + ' ч/день';
         document.getElementById('routineHoursVal').textContent = routine + ' ч/нед';
         document.getElementById('vacWeeksVal').textContent = vac + ' нед/год';
-        document.getElementById('taxRateVal').textContent = Math.round(tax * 100) + '% · ' + fmt(exp) + ' ₽';
 
         var activeWeeks = Math.max(1, 52 - vac);
         var billableWeek = Math.max(2, totalWeek - routine);
-        var annualGrossNeed = ((net + exp) * 12) / (1 - tax);
+        var annualNet = net * 12;
         var annualBillable = billableWeek * activeWeeks;
-        var realRate = annualGrossNeed / annualBillable;
+        var realRate = annualNet / annualBillable;
 
         var naiveRate = net / (totalWeek * 4.33);
         var diffPct = Math.round(((realRate - naiveRate) / Math.max(1, naiveRate)) * 100);
@@ -271,33 +259,37 @@
         var routineHoursMonth = routineHoursYear / 12;
         var routineCostMonth = routineHoursMonth * realRate;
         var routineCostYear = routineHoursYear * realRate;
-        var routineDaysYear = routineHoursYear / hDay;
+        var routineDaysYear = Math.round(routineHoursYear / hDay);
+        var routineWorkMonths = (routineDaysYear / (days * 4.33)).toFixed(1).replace('.', ',');
 
-        document.getElementById('realRate').textContent = fmt(realRate) + ' ₽/ч';
-        document.getElementById('rateCompare').textContent = 'На ' + Math.max(0, diffPct) + '% выше, чем простой расчёт без налогов, отпуска и рутины (' + fmt(naiveRate) + ' ₽/ч)';
-        document.getElementById('routineMonth').textContent = fmt(routineCostMonth) + ' ₽';
+        document.getElementById('routineDays').textContent = fmt(routineDaysYear) + ' ' + dayWord(routineDaysYear);
+        document.getElementById('routineMonths').textContent =
+          routine === 0
+            ? 'Указано 0 часов на рутину - проверь реальную загрузку на переписки и соцсети'
+            : 'Это примерно ' + routineWorkMonths + ' рабочих месяцев в год (ставка часа выше простого расчёта на ' + Math.max(0, diffPct) + '%)';
         document.getElementById('routineYear').textContent = fmt(routineCostYear) + ' ₽';
+        document.getElementById('routineMonth').textContent = fmt(routineCostMonth) + ' ₽';
+        document.getElementById('realRate').textContent = fmt(realRate) + ' ₽/ч';
         document.getElementById('billableMonth').textContent = fmt(annualBillable / 12) + ' ч';
-        document.getElementById('routineDays').textContent = fmt(routineDaysYear) + ' дн';
 
         var v = document.getElementById('hourVerdict');
         if (routine === 0) {
-          v.textContent = 'Указано 0 часов на рутину. Проверь, сколько времени реально уходит на соцсети, монтаж, переписки и поиск клиентов - обычно это 6-15 часов в неделю.';
+          v.textContent = 'Попробуй честно посчитать время на соцсети, оформление, переписки и мелкую админку - обычно там незаметно набегает от 6 до 15 часов каждую неделю.';
         } else {
-          v.textContent = 'На рутину уходит ' + fmt(routineHoursMonth) + ' ч/мес (' + fmt(routineDaysYear) + ' полных рабочих дней в год). Любая задача дешевле ' + fmt(realRate) + ' ₽/ч, которую ты делаешь руками, тянет твой доход вниз.';
+          v.textContent = 'Каждый месяц ты отдаёшь рутине около ' + fmt(routineHoursMonth) + ' часов. Если переложить хотя бы половину этой работы на готовые шаблоны и ИИ, вернёшь ' + fmt(routineHoursMonth / 2) + ' часов в месяц на отдых или деньги.';
         }
 
         promptBox.textContent =
-          'Ты - операционный консультант для фрилансеров и экспертов.\n\n' +
-          'Мои цифры на 2027 год:\n' +
-          '- Желаемый чистый доход: ' + fmt(net) + ' ₽/мес\n' +
-          '- Реальная минимальная ставка моего платного часа: ' + fmt(realRate) + ' ₽/ч\n' +
-          '- Сейчас уходит на неоплачиваемую рутину: ' + routine + ' часов в неделю (~' + fmt(routineCostMonth) + ' ₽/мес в пересчёте на ставку часа)\n' +
-          '- Вот список всех моих задач за обычную неделю: [ВСТАВЬ СЮДА 7-10 СВОИХ ЗАДАЧ]\n\n' +
+          'Ты - практичный консультант по разгрузке рабочей недели для специалистов и фрилансеров.\n\n' +
+          'Мои цифры:\n' +
+          '- Доход или цель на руки: ' + fmt(net) + ' ₽/мес\n' +
+          '- Реальная цена моего платного часа: ' + fmt(realRate) + ' ₽/ч\n' +
+          '- Сейчас уходит на неоплачиваемую рутину: ' + routine + ' ч/нед (' + fmt(routineDaysYear) + ' рабочих дней и ~' + fmt(routineCostYear) + ' ₽ в год в пересчёте на ставку часа)\n' +
+          '- Вот список моих обычных дел за неделю: [ВСТАВЬ СЮДА 7-10 СВОИХ ЗАДАЧ]\n\n' +
           'Задача:\n' +
-          '1. Раздели мои задачи на 3 колонки: (А) приносят деньги выше ' + fmt(realRate) + ' ₽/ч - оставить себе; (Б) перевести на готовые шаблоны и ИИ; (В) убрать или делегировать.\n' +
-          '2. Для 3 самых затратных рутинных задач напиши конкретный способ сократить время минимум в 2 раза на следующей неделе.\n' +
-          '3. Посчитай, сколько часов в месяц я освобожу и какой дополнительный доход это даст при ставке ' + fmt(realRate) + ' ₽/ч.';
+          '1. Раздели задачи на 3 списка: (А) приносят деньги выше ' + fmt(realRate) + ' ₽/ч - оставить себе; (Б) перевести на готовые шаблоны и ИИ; (В) убрать или делегировать.\n' +
+          '2. Для 3 самых затратных рутинных дел предложи конкретный способ сократить время минимум в 2 раза уже на следующей неделе.\n' +
+          '3. Посчитай, сколько свободных часов в месяц я верну себе после этих трёх изменений.';
       }
 
       document.querySelectorAll('.preset-row').forEach(function (row) {
@@ -313,7 +305,7 @@
         });
       });
 
-      [netEl, daysEl, hoursEl, routineEl, vacEl, taxEl, expEl].forEach(function (el) {
+      [netEl, daysEl, hoursEl, routineEl, vacEl].forEach(function (el) {
         el.addEventListener('input', recalc);
         el.addEventListener('change', recalc);
       });
