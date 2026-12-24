@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор модели мини-продукта и ИИ-распаковщик - Баир Очиров</title>
+  <meta name="description" content="Бесплатный калькулятор экономики цифрового мини-продукта (чек, налоги, конверсия, нужные просмотры) и готовый промпт для распаковки идей из вашего опыта.">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../tools.css">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115248136', 'ym');
+    ym(115248136, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115248136" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">BB</span>
+        <span>bairbass.ru</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="../../">На главную</a>
+        <a href="../plan-2027/">Планер 2027</a>
+        <a href="../hour-2027/">Ставка часа</a>
+        <a href="../../traffic/" class="track-traffic">Система контента</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="tool-hero">
+        <span class="eyebrow">Бесплатный инструмент · Модель</span>
+        <h1>Калькулятор модели мини-продукта: сколько реально нужно продаж и просмотров</h1>
+        <p>Сначала посчитай экономику. Прежде чем тратить недели на запись курса или сборку гайда, проверь цифры на одном экране. Калькулятор покажет чистую прибыль с каждой продажи и реальный объём трафика.</p>
+      </section>
+
+      <section class="tool-section">
+        <div class="calc-grid">
+          <div class="panel-card">
+            <h2 class="panel-title">1. Параметры твоей модели</h2>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label class="field-label" for="goal">Желаемая чистая прибыль в месяц</label>
+                <span class="field-val" id="goalVal">300 000 ₽</span>
+              </div>
+              <input class="range-input" id="goal" type="range" min="30000" max="1000000" step="10000" value="300000">
+              <div class="preset-row" data-target="goal">
+                <button type="button" class="preset-btn" data-val="100000">100 000 ₽</button>
+                <button type="button" class="preset-btn active" data-val="300000">300 000 ₽</button>
+                <button type="button" class="preset-btn" data-val="500000">500 000 ₽</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label class="field-label" for="price">Цена мини-продукта</label>
+                <span class="field-val" id="priceVal">2 490 ₽</span>
+              </div>
+              <input class="num-input" id="price" type="number" min="290" max="50000" step="100" value="2490">
+              <div class="preset-row" data-target="price">
+                <button type="button" class="preset-btn" data-val="990">990 ₽</button>
+                <button type="button" class="preset-btn" data-val="1490">1 490 ₽</button>
+                <button type="button" class="preset-btn active" data-val="2490">2 490 ₽</button>
+                <button type="button" class="preset-btn" data-val="4900">4 900 ₽</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label class="field-label" for="fee">Налог и комиссия платёжной системы</label>
+                <span class="field-val" id="feeVal">8%</span>
+              </div>
+              <select class="select-input" id="fee">
+                <option value="0.075">Самозанятый (НПД 4%) и СБП 3,5% (итого 7,5%)</option>
+                <option value="0.08" selected>Самозанятый (НПД 4%) и эквайринг около 4% (итого 8%)</option>
+                <option value="0.10">ИП УСН 6% и эквайринг около 4% (итого 10%)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label class="field-label" for="fixed">Постоянные расходы на сервисы в месяц</label>
+                <span class="field-val" id="fixedVal">6 000 ₽</span>
+              </div>
+              <input class="num-input" id="fixed" type="number" min="0" max="200000" step="500" value="6000">
+              <div class="field-hint">Чат-бот, домен, подписки ИИ, хостинг.</div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label class="field-label" for="convBuy">Конверсия страницы/бота в покупку</label>
+                <span class="field-val" id="convBuyVal">3,0%</span>
+              </div>
+              <input class="range-input" id="convBuy" type="range" min="0.5" max="15" step="0.5" value="3">
+              <div class="field-hint">Реалистичный ориентир на холодном трафике: 1,5% - 4%.</div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label class="field-label" for="convClick">Переход из просмотров в воронку</label>
+                <span class="field-val" id="convClickVal">1,0%</span>
+              </div>
+              <input class="range-input" id="convClick" type="range" min="0.2" max="5" step="0.1" value="1">
+              <div class="field-hint">Сколько зрителей из 100 переходят по кодовому слову или ссылке.</div>
+            </div>
+          </div>
+
+          <div class="panel-card dark">
+            <h2 class="panel-title">2. Что требуется для этой прибыли</h2>
+
+            <div class="kpi-main">
+              <div class="kpi-kicker">Нужно продаж для цели</div>
+              <div class="kpi-big" id="salesNeed">134 / мес</div>
+              <div class="kpi-sub" id="salesDay">Это 4,5 продажи в день (чистыми с 1 продажи: 2 291 ₽)</div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-box-label">Нужно переходов на сайт/бота</div>
+                <div class="kpi-box-val" id="visitsDay">149 / день</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-box-label">Нужно просмотров контента</div>
+                <div class="kpi-box-val" id="viewsDay">14 900 / день</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-box-label">Валовая выручка в месяц</div>
+                <div class="kpi-box-val" id="grossRev">333 660 ₽</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-box-label">Налоги и комиссии</div>
+                <div class="kpi-box-val" id="feeRub">26 693 ₽</div>
+              </div>
+            </div>
+
+            <div class="verdict-box" id="modelVerdict">
+              При чеке 2 490 ₽ модель реалистична на органике: около 15 тыс. просмотров в день закрываются системным выпуском коротких роликов и постов.
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <div>
+              <h2 class="panel-title" style="margin-bottom: 4px;">3. ИИ-распаковщик идей мини-продукта из твоего опыта</h2>
+              <p style="font-size: 14.5px; color: var(--ink-2);">Вставь промпт в ChatGPT, напиши 3 предложения о своей профессии - и получи 3 рабочие идеи цифрового продукта с чеком и способом проверки спроса за 48 часов.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="copyPromptBtn">Скопировать промпт</button>
+          </div>
+          <div class="prompt-box" id="promptBox"></div>
+          <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+        </div>
+
+        <div class="bridge-card">
+          <div class="bridge-copy">
+            <h2>Как закрывать нужный объём просмотров каждый день без съёмок и ручного монтажа</h2>
+            <p>Главное узкое место любой модели мини-продукта - регулярный поток целевых просмотров. Я разобрал свою систему выпуска 60 фоновых Reels, 12 роликов с говорящей головой и 12 каруселей в месяц на компьютере.</p>
+          </div>
+          <a class="btn btn-noir track-traffic" href="../../traffic/">Открыть разбор системы</a>
+        </div>
+
+        <div class="tools-nav-bar" aria-label="Другие бесплатные инструменты">
+          <a class="tool-mini-link" href="../plan-2027/">
+            <div class="tool-mini-tag">Инструмент 1</div>
+            <div class="tool-mini-title">ИИ-планер 2027: доход по кварталам</div>
+          </a>
+          <a class="tool-mini-link" href="../hour-2027/">
+            <div class="tool-mini-tag">Инструмент 2</div>
+            <div class="tool-mini-title">Реальная ставка часа и потери на рутину</div>
+          </a>
+          <a class="tool-mini-link current" href="../model/">
+            <div class="tool-mini-tag">Инструмент 3</div>
+            <div class="tool-mini-title">Калькулятор модели мини-продукта</div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <div>Автор: Очиров Баир Басангович (@bairbass), <a href="mailto:bairbas@yandex.ru">bairbas@yandex.ru</a>, Telegram @mindbair</div>
+        <div class="footer-links">
+          <a href="../../">На главную</a>
+          <a href="../../traffic/" class="track-traffic">Разбор системы</a>
+          <a href="../../oferta/">Оферта</a>
+          <a href="../../privacy/">Политика ПДн</a>
+        </div>
+      </div>
+      <div class="meta-disclaimer">*Instagram и Threads принадлежат компании Meta, признанной экстремистской и запрещённой на территории РФ.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var src = 'free_model';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var utm = (params.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 24);
+        if (utm) {
+          sessionStorage.setItem('bairbass_utm_source', utm);
+          src = utm;
+        } else {
+          src = sessionStorage.getItem('bairbass_utm_source') || 'free_model';
+          sessionStorage.setItem('bairbass_utm_source', src);
+        }
+      } catch (e) {}
+
+      function sendGoal(name) {
+        try {
+          if (typeof window.ym === 'function') {
+            window.ym(115248136, 'reachGoal', name, { utm_source: src });
+          }
+        } catch (e) {}
+      }
+      sendGoal('free_open_model');
+
+      document.querySelectorAll('.track-traffic').forEach(function (a) {
+        a.addEventListener('click', function () { sendGoal('free_to_traffic'); });
+      });
+
+      var fmt = function (n) { return Math.round(n).toLocaleString('ru-RU'); };
+      var goalEl = document.getElementById('goal');
+      var priceEl = document.getElementById('price');
+      var feeEl = document.getElementById('fee');
+      var fixedEl = document.getElementById('fixed');
+      var convBuyEl = document.getElementById('convBuy');
+      var convClickEl = document.getElementById('convClick');
+      var promptBox = document.getElementById('promptBox');
+
+      function recalc() {
+        var goal = Math.max(10000, Number(goalEl.value) || 0);
+        var price = Math.max(290, Number(priceEl.value) || 290);
+        var fee = Number(feeEl.value) || 0.08;
+        var fixed = Math.max(0, Number(fixedEl.value) || 0);
+        var convBuy = Math.max(0.5, Number(convBuyEl.value) || 3) / 100;
+        var convClick = Math.max(0.2, Number(convClickEl.value) || 1) / 100;
+
+        document.getElementById('goalVal').textContent = fmt(goal) + ' ₽';
+        document.getElementById('priceVal').textContent = fmt(price) + ' ₽';
+        document.getElementById('feeVal').textContent = (fee * 100).toFixed(1).replace('.0', '').replace('.', ',') + '%';
+        document.getElementById('fixedVal').textContent = fmt(fixed) + ' ₽';
+        document.getElementById('convBuyVal').textContent = (convBuy * 100).toFixed(1).replace('.', ',') + '%';
+        document.getElementById('convClickVal').textContent = (convClick * 100).toFixed(1).replace('.', ',') + '%';
+
+        var netPerSale = price * (1 - fee);
+        var salesMonth = Math.ceil((goal + fixed) / netPerSale);
+        var salesPerDay = salesMonth / 30;
+        var visitsMonth = Math.ceil(salesMonth / convBuy);
+        var visitsPerDay = Math.ceil(visitsMonth / 30);
+        var viewsMonth = Math.ceil(visitsMonth / convClick);
+        var viewsPerDay = Math.ceil(viewsMonth / 30);
+        var gross = salesMonth * price;
+        var feeTotal = gross * fee;
+
+        document.getElementById('salesNeed').textContent = fmt(salesMonth) + ' / мес';
+        document.getElementById('salesDay').textContent = 'Это ' + salesPerDay.toFixed(1).replace('.', ',') + ' продажи в день (чистыми с 1 продажи: ' + fmt(netPerSale) + ' ₽)';
+        document.getElementById('visitsDay').textContent = fmt(visitsPerDay) + ' / день';
+        document.getElementById('viewsDay').textContent = fmt(viewsPerDay) + ' / день';
+        document.getElementById('grossRev').textContent = fmt(gross) + ' ₽';
+        document.getElementById('feeRub').textContent = fmt(feeTotal) + ' ₽';
+
+        var v = document.getElementById('modelVerdict');
+        if (salesPerDay > 12) {
+          v.textContent = 'Нужно больше ' + salesPerDay.toFixed(1).replace('.', ',') + ' продаж каждый день (' + fmt(viewsPerDay) + ' просмотров/день). При чеке ' + fmt(price) + ' ₽ на одной органике вытянуть это тяжело - попробуй поднять чек или добавить старший комплект.';
+        } else if (viewsPerDay > 25000) {
+          v.textContent = 'По продажам нагрузка адекватная (' + salesPerDay.toFixed(1).replace('.', ',') + '/день), но нужен высокий ежедневный охват (' + fmt(viewsPerDay) + ' просмотров/день). Главный рычаг - увеличить переход из просмотров в воронку за счёт сильных бесплатных инструментов.';
+        } else {
+          v.textContent = 'Рабочая модель: ' + salesPerDay.toFixed(1).replace('.', ',') + ' продажи в день и около ' + fmt(viewsPerDay) + ' просмотров в сутки. Такой объём реально закрывать системным выпуском коротких роликов и веток без закупки рекламы.';
+        }
+
+        promptBox.textContent =
+          'Ты - продуктолог и специалист по недорогим цифровым продуктам без ручной работы 1-на-1.\n\n' +
+          'Мои расчётные ориентиры:\n' +
+          '- Желаемая чистая прибыль: ' + fmt(goal) + ' ₽/мес\n' +
+          '- Целевой чек мини-продукта: ' + fmt(price) + ' ₽\n' +
+          '- Необходимый темп: ' + fmt(salesMonth) + ' продаж/мес (' + salesPerDay.toFixed(1).replace('.', ',') + ' в день)\n' +
+          '- Моя профессия / опыт / ниша: [НАПИШИ СЮДА 2-3 ПРЕДЛОЖЕНИЯ О ТОМ, ЧТО ТЫ УМЕЕШЬ]\n\n' +
+          'Задача:\n' +
+          '1. Предложи 3 конкретные идеи цифрового мини-продукта за ' + fmt(price) + ' ₽ (шаблон, калькулятор, набор промптов, пошаговый мини-пакет), который решает одну острую, понятную боль и доставляется автоматически без моего личного участия.\n' +
+          '2. Для каждой идеи укажи: кого именно она цепляет, за что человек платит ' + fmt(price) + ' ₽ (в чём ощутимый результат за первый вечер) и главный риск, почему её могут не купить.\n' +
+          '3. Под самую сильную идею предложи бесплатный лид-магнит для Reels/Threads и способ проверить спрос за 48 часов до создания самого продукта.';
+      }
+
+      document.querySelectorAll('.preset-row').forEach(function (row) {
+        var targetId = row.getAttribute('data-target');
+        var input = document.getElementById(targetId);
+        row.querySelectorAll('.preset-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            row.querySelectorAll('.preset-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            input.value = btn.getAttribute('data-val');
+            recalc();
+          });
+        });
+      });
+
+      [goalEl, priceEl, feeEl, fixedEl, convBuyEl, convClickEl].forEach(function (el) {
+        el.addEventListener('input', recalc);
+        el.addEventListener('change', recalc);
+      });
+
+      document.getElementById('copyPromptBtn').addEventListener('click', function () {
+        var text = promptBox.textContent;
+        var status = document.getElementById('copyStatus');
+        sendGoal('free_copy_prompt');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            status.textContent = 'Промпт скопирован. Замени строку в квадратных скобках на свою профессию и отправь в ChatGPT.';
+          }).catch(function () {
+            status.textContent = 'Выдели текст промпта выше и скопируй его вручную.';
+          });
+        } else {
+          status.textContent = 'Выдели текст промпта выше и скопируй его вручную.';
+        }
+      });
+
+      recalc();
+    })();
+  </script>
+</body>
+</html>
