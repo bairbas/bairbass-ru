@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИИ-планер 2027: расчёт дохода по кварталам - Баир Очиров</title>
+  <meta name="description" content="Бесплатный интерактивный калькулятор целей и дохода на 2027 год с готовым промпт-интервью для ChatGPT. Без регистрации.">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../tools.css">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115248136', 'ym');
+    ym(115248136, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115248136" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">BB</span>
+        <span>bairbass.ru</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="../../">На главную</a>
+        <a href="../hour-2027/">Ставка часа</a>
+        <a href="../model/">Модель продукта</a>
+        <a href="../../traffic/" class="track-traffic">Система контента</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="tool-hero">
+        <span class="eyebrow">Бесплатный инструмент · 2027</span>
+        <h1>ИИ-планер 2027: разложи цель по доходу на кварталы и недели за 10 минут</h1>
+        <p>Большинство списков целей на новый год умирают к середине января, потому что в них нет реальных цифр и лимита часов. Вбей свои параметры ниже, посмотри честную математику года и скопируй готовый промпт для разбора с ChatGPT.</p>
+      </section>
+
+      <section class="tool-section">
+        <div class="calc-grid">
+          <div class="panel-card">
+            <h2 class="panel-title">1. Твои вводные на 2027 год</h2>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label class="field-label" for="income">Цель по чистому доходу в месяц</label>
+                <span class="field-val" id="incomeVal">300 000 ₽</span>
+              </div>
+              <input class="range-input" id="income" type="range" min="50000" max="1000000" step="10000" value="300000">
+              <div class="preset-row" data-target="income">
+                <button type="button" class="preset-btn" data-val="150000">150 000 ₽</button>
+                <button type="button" class="preset-btn active" data-val="300000">300 000 ₽</button>
+                <button type="button" class="preset-btn" data-val="500000">500 000 ₽</button>
+                <button type="button" class="preset-btn" data-val="800000">800 000 ₽</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label class="field-label" for="check">Средний чек услуги или продукта</label>
+                <span class="field-val" id="checkVal">5 000 ₽</span>
+              </div>
+              <input class="num-input" id="check" type="number" min="500" max="500000" step="500" value="5000">
+              <div class="preset-row" data-target="check">
+                <button type="button" class="preset-btn" data-val="2500">2 500 ₽</button>
+                <button type="button" class="preset-btn active" data-val="5000">5 000 ₽</button>
+                <button type="button" class="preset-btn" data-val="15000">15 000 ₽</button>
+                <button type="button" class="preset-btn" data-val="50000">50 000 ₽</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label class="field-label" for="expenses">Обязательные расходы бизнеса в месяц</label>
+                <span class="field-val" id="expensesVal">20 000 ₽</span>
+              </div>
+              <input class="num-input" id="expenses" type="number" min="0" max="500000" step="1000" value="20000">
+              <div class="field-hint">Сервисы, подписки, подрядчики, аренда, реклама.</div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label class="field-label" for="tax">Налоговый режим и комиссии</label>
+                <span class="field-val" id="taxVal">8%</span>
+              </div>
+              <select class="select-input" id="tax">
+                <option value="0.04">Самозанятый (НПД 4%, переводы без эквайринга)</option>
+                <option value="0.08" selected>Самозанятый с эквайрингом (около 8%)</option>
+                <option value="0.10">ИП УСН 6% с эквайрингом и взносами (около 10%)</option>
+                <option value="0.15">УСН 15% или повышенная нагрузка (около 15%)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label class="field-label" for="hours">Сколько часов в неделю готов работать</label>
+                <span class="field-val" id="hoursVal">25 ч/нед</span>
+              </div>
+              <input class="range-input" id="hours" type="range" min="5" max="60" step="1" value="25">
+            </div>
+          </div>
+
+          <div class="panel-card dark">
+            <h2 class="panel-title">2. Твоя математика на 2027 год</h2>
+
+            <div class="kpi-main">
+              <div class="kpi-kicker">Нужно продаж для цели</div>
+              <div class="kpi-big" id="salesMonth">70 / мес</div>
+              <div class="kpi-sub" id="salesSub">Это примерно 16,2 продажи в неделю или 2,3 в день</div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-box-label">Нужный оборот в месяц</div>
+                <div class="kpi-box-val" id="grossMonth">347 826 ₽</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-box-label">Цена твоего часа при цели</div>
+                <div class="kpi-box-val" id="hourValue">2 771 ₽/ч</div>
+              </div>
+            </div>
+
+            <div class="kpi-kicker">Плавный рост по кварталам (без выгорания в январе)</div>
+            <div class="quarter-list">
+              <div class="quarter-item">
+                <div class="quarter-head">Q1 · Янв - Март (40%)</div>
+                <div class="quarter-val" id="q1Val">120 000 ₽/мес</div>
+                <div class="quarter-note" id="q1Sales">28 продаж/мес</div>
+              </div>
+              <div class="quarter-item">
+                <div class="quarter-head">Q2 · Апр - Июнь (65%)</div>
+                <div class="quarter-val" id="q2Val">195 000 ₽/мес</div>
+                <div class="quarter-note" id="q2Sales">46 продаж/мес</div>
+              </div>
+              <div class="quarter-item">
+                <div class="quarter-head">Q3 · Июль - Сент (85%)</div>
+                <div class="quarter-val" id="q3Val">255 000 ₽/мес</div>
+                <div class="quarter-note" id="q3Sales">60 продаж/мес</div>
+              </div>
+              <div class="quarter-item">
+                <div class="quarter-head">Q4 · Окт - Дек (100%)</div>
+                <div class="quarter-val" id="q4Val">300 000 ₽/мес</div>
+                <div class="quarter-note" id="q4Sales">70 продаж/мес</div>
+              </div>
+            </div>
+
+            <div class="verdict-box" id="verdict" style="margin-top: 16px;">
+              При таком темпе важно заранее решить, откуда будут приходить новые обращения каждую неделю, чтобы доход не падал в периоды занятости.
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <div>
+              <h2 class="panel-title" style="margin-bottom: 4px;">3. Готовый промпт-интервью для ChatGPT (с твоими цифрами)</h2>
+              <p style="font-size: 14.5px; color: var(--ink-2);">Цифры из калькулятора подставились автоматически. Скопируй текст, вставь в ChatGPT и ответь на 10 вопросов - получишь план действий на январь-март 2027.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="copyPromptBtn">Скопировать промпт</button>
+          </div>
+          <div class="prompt-box" id="promptBox"></div>
+          <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+        </div>
+
+        <div class="bridge-card">
+          <div class="bridge-copy">
+            <h2>Если в твоём плане на 2027 упирается всё в регулярный поток заявок из блога</h2>
+            <p>На отдельной странице сайта я разобрал, как устроена моя система выпуска 60 фоновых Reels, 12 монтажей говорящей головы и 12 каруселей в месяц на компьютере через ChatGPT Codex, чтобы блог не съедал вечера.</p>
+          </div>
+          <a class="btn btn-noir track-traffic" href="../../traffic/">Открыть разбор системы</a>
+        </div>
+
+        <div class="tools-nav-bar" aria-label="Другие бесплатные инструменты">
+          <a class="tool-mini-link current" href="../plan-2027/">
+            <div class="tool-mini-tag">Инструмент 1</div>
+            <div class="tool-mini-title">ИИ-планер 2027: доход по кварталам</div>
+          </a>
+          <a class="tool-mini-link" href="../hour-2027/">
+            <div class="tool-mini-tag">Инструмент 2</div>
+            <div class="tool-mini-title">Реальная ставка часа и потери на рутину</div>
+          </a>
+          <a class="tool-mini-link" href="../model/">
+            <div class="tool-mini-tag">Инструмент 3</div>
+            <div class="tool-mini-title">Калькулятор модели мини-продукта</div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <div>Автор: Очиров Баир Басангович (@bairbass), <a href="mailto:bairbas@yandex.ru">bairbas@yandex.ru</a>, Telegram @mindbair</div>
+        <div class="footer-links">
+          <a href="../../">На главную</a>
+          <a href="../../traffic/" class="track-traffic">Разбор системы</a>
+          <a href="../../oferta/">Оферта</a>
+          <a href="../../privacy/">Политика ПДн</a>
+        </div>
+      </div>
+      <div class="meta-disclaimer">*Instagram и Threads принадлежат компании Meta, признанной экстремистской и запрещённой на территории РФ.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var src = 'free_2027';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var utm = (params.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 24);
+        if (utm) {
+          sessionStorage.setItem('bairbass_utm_source', utm);
+          src = utm;
+        } else {
+          src = sessionStorage.getItem('bairbass_utm_source') || 'free_2027';
+          sessionStorage.setItem('bairbass_utm_source', src);
+        }
+      } catch (e) {}
+
+      function sendGoal(name) {
+        try {
+          if (typeof window.ym === 'function') {
+            window.ym(115248136, 'reachGoal', name, { utm_source: src });
+          }
+        } catch (e) {}
+      }
+      sendGoal('free_open_2027');
+
+      document.querySelectorAll('.track-traffic').forEach(function (a) {
+        a.addEventListener('click', function () { sendGoal('free_to_traffic'); });
+      });
+
+      var fmt = function (n) { return Math.round(n).toLocaleString('ru-RU'); };
+      var incomeEl = document.getElementById('income');
+      var checkEl = document.getElementById('check');
+      var expensesEl = document.getElementById('expenses');
+      var taxEl = document.getElementById('tax');
+      var hoursEl = document.getElementById('hours');
+      var promptBox = document.getElementById('promptBox');
+
+      function recalc() {
+        var income = Math.max(10000, Number(incomeEl.value) || 0);
+        var check = Math.max(500, Number(checkEl.value) || 500);
+        var expenses = Math.max(0, Number(expensesEl.value) || 0);
+        var tax = Number(taxEl.value) || 0.08;
+        var hours = Math.max(5, Number(hoursEl.value) || 25);
+
+        document.getElementById('incomeVal').textContent = fmt(income) + ' ₽';
+        document.getElementById('checkVal').textContent = fmt(check) + ' ₽';
+        document.getElementById('expensesVal').textContent = fmt(expenses) + ' ₽';
+        document.getElementById('taxVal').textContent = Math.round(tax * 100) + '%';
+        document.getElementById('hoursVal').textContent = hours + ' ч/нед';
+
+        var gross = (income + expenses) / (1 - tax);
+        var sales = Math.ceil(gross / check);
+        var perWeek = (sales / 4.33).toFixed(1).replace('.', ',');
+        var perDay = (sales / 30).toFixed(1).replace('.', ',');
+        var hourRate = income / (hours * 4.33);
+
+        document.getElementById('salesMonth').textContent = fmt(sales) + ' / мес';
+        document.getElementById('salesSub').textContent = 'Примерно ' + perWeek + ' в неделю или ' + perDay + ' в день';
+        document.getElementById('grossMonth').textContent = fmt(gross) + ' ₽';
+        document.getElementById('hourValue').textContent = fmt(hourRate) + ' ₽/ч';
+
+        var qs = [
+          ['q1Val', 'q1Sales', 0.40],
+          ['q2Val', 'q2Sales', 0.65],
+          ['q3Val', 'q3Sales', 0.85],
+          ['q4Val', 'q4Sales', 1.00]
+        ];
+        qs.forEach(function (q) {
+          var qInc = income * q[2];
+          var qGross = (qInc + expenses) / (1 - tax);
+          var qSales = Math.ceil(qGross / check);
+          document.getElementById(q[0]).textContent = fmt(qInc) + ' ₽/мес';
+          document.getElementById(q[1]).textContent = fmt(qSales) + ' продаж/мес';
+        });
+
+        var verdictEl = document.getElementById('verdict');
+        if (sales >= 60) {
+          verdictEl.textContent = 'Нужно ' + fmt(sales) + ' продаж в месяц. Вручную обрабатывать такой поток сложно: на этот объём лучше сразу заложить автоворонку и регулярный контент.';
+        } else if (sales >= 15) {
+          verdictEl.textContent = 'Нужно ' + fmt(sales) + ' продаж в месяц при ' + hours + ' ч/нед. Главное ограничение здесь - стабильный приток новых обращений, чтобы не проваливаться между клиентами.';
+        } else {
+          verdictEl.textContent = 'Для цели достаточно ' + fmt(sales) + ' продаж в месяц с чеком ' + fmt(check) + ' ₽. Основной рычаг роста в 2027 - понятная упаковка и регулярный охват новой аудитории.';
+        }
+
+        promptBox.textContent =
+          'Ты - прагматичный бизнес-стратег. Проведи со мной структурированное интервью для плана на 2027 год.\n\n' +
+          'Мои исходные цифры:\n' +
+          '- Цель по чистому доходу к концу 2027: ' + fmt(income) + ' ₽ в месяц\n' +
+          '- Текущий ориентир среднего чека: ' + fmt(check) + ' ₽\n' +
+          '- Обязательные расходы: ' + fmt(expenses) + ' ₽ в месяц\n' +
+          '- Налоговая и комиссионная нагрузка: ' + Math.round(tax * 100) + '%\n' +
+          '- Необходимый объём: ' + fmt(sales) + ' продаж в месяц (оборот ' + fmt(gross) + ' ₽)\n' +
+          '- Лимит моего рабочего времени: ' + hours + ' часов в неделю\n\n' +
+          'Правила работы:\n' +
+          '1. Задай мне ровно 10 коротких вопросов по очереди (по 1-2 вопроса за сообщение): про мою нишу, что реально принесло деньги в 2026, где я слил время, какие активы уже есть и что мешает росту.\n' +
+          '2. После моих ответов собери жёсткий, реалистичный план на 1-й квартал 2027 (январь-март) с ориентиром ' + fmt(income * 0.4) + ' ₽/мес: 3 главных фокуса, от чего отказаться и план действий на первые 4 недели с учётом лимита ' + hours + ' часов в неделю.\n' +
+          '3. Не пиши общих мотивационных фраз. Опирайся только на цифры и реальные ограничения. Начни с первых двух вопросов.';
+      }
+
+      document.querySelectorAll('.preset-row').forEach(function (row) {
+        var targetId = row.getAttribute('data-target');
+        var input = document.getElementById(targetId);
+        row.querySelectorAll('.preset-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            row.querySelectorAll('.preset-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            input.value = btn.getAttribute('data-val');
+            recalc();
+          });
+        });
+      });
+
+      [incomeEl, checkEl, expensesEl, taxEl, hoursEl].forEach(function (el) {
+        el.addEventListener('input', recalc);
+        el.addEventListener('change', recalc);
+      });
+
+      document.getElementById('copyPromptBtn').addEventListener('click', function () {
+        var text = promptBox.textContent;
+        var status = document.getElementById('copyStatus');
+        sendGoal('free_copy_prompt');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            status.textContent = 'Промпт скопирован. Вставь его в ChatGPT и отвечай на вопросы.';
+          }).catch(function () {
+            status.textContent = 'Выдели текст промпта выше и скопируй его вручную.';
+          });
+        } else {
+          status.textContent = 'Выдели текст промпта выше и скопируй его вручную.';
+        }
+      });
+
+      recalc();
+    })();
+  </script>
+</body>
+</html>
