@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ИИ-планер 2027: расчёт дохода по кварталам - Баир Очиров</title>
-  <meta name="description" content="Бесплатный интерактивный калькулятор целей и дохода на 2027 год с готовым промпт-интервью для ChatGPT. Без регистрации.">
+  <title>План на 2027 год за один выходной - рабочая тетрадь</title>
+  <meta name="description" content="Бесплатная интерактивная рабочая тетрадь и PDF-шаблон для спокойного планирования 2027 года: итоги, 6 сфер жизни, главная цель, 27 вещей, привычка, кварталы и календарь.">
   <link rel="icon" type="image/png" href="../../assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,130 +43,329 @@
   <main>
     <div class="wrap">
       <section class="tool-hero">
-        <span class="eyebrow">Бесплатный инструмент · 2027</span>
-        <h1>ИИ-планер 2027: разложи цель по доходу на кварталы и недели за 10 минут</h1>
-        <p>Большинство списков целей на новый год умирают к середине января, потому что в них нет реальных цифр и лимита часов. Вбей свои параметры ниже, посмотри честную математику года и скопируй готовый промпт для разбора с ChatGPT.</p>
+        <span class="eyebrow">Бесплатная рабочая тетрадь · 2027</span>
+        <h1>Мой план на 2027 год за один спокойный выходной</h1>
+        <p>На бегу с телефона год не соберёшь. Выдели пару часов без спешки и пройди восемь коротких разделов прямо здесь или скачай пустую PDF-тетрадь для блокнота. Все записи автоматически сохраняются в твоём браузере.</p>
       </section>
 
       <section class="tool-section">
-        <div class="calc-grid">
-          <div class="panel-card">
-            <h2 class="panel-title">1. Твои вводные на 2027 год</h2>
-
-            <div class="field-group">
-              <div class="field-top">
-                <label class="field-label" for="income">Цель по чистому доходу в месяц</label>
-                <span class="field-val" id="incomeVal">300 000 ₽</span>
-              </div>
-              <input class="range-input" id="income" type="range" min="50000" max="1000000" step="10000" value="300000">
-              <div class="preset-row" data-target="income">
-                <button type="button" class="preset-btn" data-val="150000">150 000 ₽</button>
-                <button type="button" class="preset-btn active" data-val="300000">300 000 ₽</button>
-                <button type="button" class="preset-btn" data-val="500000">500 000 ₽</button>
-                <button type="button" class="preset-btn" data-val="800000">800 000 ₽</button>
-              </div>
-            </div>
-
-            <div class="field-group">
-              <div class="field-top">
-                <label class="field-label" for="check">Средний чек услуги или продукта</label>
-                <span class="field-val" id="checkVal">5 000 ₽</span>
-              </div>
-              <input class="num-input" id="check" type="number" min="500" max="500000" step="500" value="5000">
-              <div class="preset-row" data-target="check">
-                <button type="button" class="preset-btn" data-val="2500">2 500 ₽</button>
-                <button type="button" class="preset-btn active" data-val="5000">5 000 ₽</button>
-                <button type="button" class="preset-btn" data-val="15000">15 000 ₽</button>
-                <button type="button" class="preset-btn" data-val="50000">50 000 ₽</button>
-              </div>
-            </div>
-
-            <div class="field-group">
-              <div class="field-top">
-                <label class="field-label" for="expenses">Обязательные расходы бизнеса в месяц</label>
-                <span class="field-val" id="expensesVal">20 000 ₽</span>
-              </div>
-              <input class="num-input" id="expenses" type="number" min="0" max="500000" step="1000" value="20000">
-              <div class="field-hint">Сервисы, подписки, подрядчики, аренда, реклама.</div>
-            </div>
-
-            <div class="field-group">
-              <div class="field-top">
-                <label class="field-label" for="tax">Налоговый режим и комиссии</label>
-                <span class="field-val" id="taxVal">8%</span>
-              </div>
-              <select class="select-input" id="tax">
-                <option value="0.04">Самозанятый (НПД 4%, переводы без эквайринга)</option>
-                <option value="0.08" selected>Самозанятый с эквайрингом (около 8%)</option>
-                <option value="0.10">ИП УСН 6% с эквайрингом и взносами (около 10%)</option>
-                <option value="0.15">УСН 15% или повышенная нагрузка (около 15%)</option>
-              </select>
-            </div>
-
-            <div class="field-group">
-              <div class="field-top">
-                <label class="field-label" for="hours">Сколько часов в неделю готов работать</label>
-                <span class="field-val" id="hoursVal">25 ч/нед</span>
-              </div>
-              <input class="range-input" id="hours" type="range" min="5" max="60" step="1" value="25">
-            </div>
+        <div class="wb-toolbar">
+          <div class="wb-progress">
+            <span class="wb-progress-badge" id="progressBadge">Заполнено: 0 из 9 шагов</span>
+            <span class="wb-save-note" id="saveNote">Ответы сохраняются автоматически на этом устройстве</span>
           </div>
-
-          <div class="panel-card dark">
-            <h2 class="panel-title">2. Твоя математика на 2027 год</h2>
-
-            <div class="kpi-main">
-              <div class="kpi-kicker">Нужно продаж для цели</div>
-              <div class="kpi-big" id="salesMonth">70 / мес</div>
-              <div class="kpi-sub" id="salesSub">Это примерно 16,2 продажи в неделю или 2,3 в день</div>
-            </div>
-
-            <div class="kpi-grid">
-              <div class="kpi-box">
-                <div class="kpi-box-label">Нужный оборот в месяц</div>
-                <div class="kpi-box-val" id="grossMonth">347 826 ₽</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-box-label">Цена твоего часа при цели</div>
-                <div class="kpi-box-val" id="hourValue">2 771 ₽/ч</div>
-              </div>
-            </div>
-
-            <div class="kpi-kicker">Плавный рост по кварталам (без выгорания в январе)</div>
-            <div class="quarter-list">
-              <div class="quarter-item">
-                <div class="quarter-head">Q1 · Янв - Март (40%)</div>
-                <div class="quarter-val" id="q1Val">120 000 ₽/мес</div>
-                <div class="quarter-note" id="q1Sales">28 продаж/мес</div>
-              </div>
-              <div class="quarter-item">
-                <div class="quarter-head">Q2 · Апр - Июнь (65%)</div>
-                <div class="quarter-val" id="q2Val">195 000 ₽/мес</div>
-                <div class="quarter-note" id="q2Sales">46 продаж/мес</div>
-              </div>
-              <div class="quarter-item">
-                <div class="quarter-head">Q3 · Июль - Сент (85%)</div>
-                <div class="quarter-val" id="q3Val">255 000 ₽/мес</div>
-                <div class="quarter-note" id="q3Sales">60 продаж/мес</div>
-              </div>
-              <div class="quarter-item">
-                <div class="quarter-head">Q4 · Окт - Дек (100%)</div>
-                <div class="quarter-val" id="q4Val">300 000 ₽/мес</div>
-                <div class="quarter-note" id="q4Sales">70 продаж/мес</div>
-              </div>
-            </div>
-
-            <div class="verdict-box" id="verdict" style="margin-top: 16px;">
-              При таком темпе важно заранее решить, откуда будут приходить новые обращения каждую неделю, чтобы доход не падал в периоды занятости.
-            </div>
+          <div class="wb-actions">
+            <a class="btn-ghost" href="./plan-2027-workbook.pdf" download="План_на_2027_год_тетрадь.pdf" id="downloadPdfBtn">Скачать пустой PDF</a>
+            <button type="button" class="btn btn-primary" id="printPlanBtn">Сохранить мой план в PDF</button>
+            <button type="button" class="btn-ghost" id="resetPlanBtn">Очистить</button>
           </div>
+        </div>
+
+        <div class="wb-stack">
+          <!-- Раздел 1 -->
+          <article class="wb-card" data-step="1">
+            <div class="wb-step-head">
+              <span class="wb-step-tag">Раздел 1 из 8</span>
+            </div>
+            <h2>Итоги 2026 года</h2>
+            <p class="wb-lead">Прежде чем строить планы на 2027 год, посмотри трезво на уходящий год. Пиши честно. Не нужно делать вид, что год прошёл идеально.</p>
+
+            <div class="field-group">
+              <label class="field-label" for="s1_lesson">Чему меня научил 2026 год?</label>
+              <textarea class="text-area" id="s1_lesson" data-wb="s1_lesson" placeholder="Главный вывод уходящего года..."></textarea>
+            </div>
+            <div class="wb-two-col">
+              <div class="field-group">
+                <label class="field-label" for="s1_proud">3 вещи, которыми я искренне горжусь</label>
+                <textarea class="text-area" id="s1_proud" data-wb="s1_proud" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="s1_mistake">1 ошибка, которая стала уроком</label>
+                <textarea class="text-area" id="s1_mistake" data-wb="s1_mistake" placeholder="Что пошло не так и чему это научило?"></textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="s1_moment">1 момент, который я никогда не забуду</label>
+                <input class="text-input" id="s1_moment" data-wb="s1_moment" type="text" placeholder="Самый живой эпизод года">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="s1_delayed">1 дело, до которого всё не доходили руки</label>
+                <input class="text-input" id="s1_delayed" data-wb="s1_delayed" type="text" placeholder="То, что откладывалось с весны">
+              </div>
+            </div>
+            <div class="field-group" style="margin-top: 14px;">
+              <label class="field-label" for="s1_thanks">1 повод для благодарности</label>
+              <input class="text-input" id="s1_thanks" data-wb="s1_thanks" type="text" placeholder="Человек, событие или опора в 2026">
+            </div>
+          </article>
+
+          <!-- Раздел 2 -->
+          <article class="wb-card" data-step="2">
+            <div class="wb-step-head">
+              <span class="wb-step-tag">Раздел 2 из 8</span>
+              <span class="wb-save-note" id="sphereAvg">Средняя оценка: 6,0 из 10</span>
+            </div>
+            <h2>Оцени свою жизнь</h2>
+            <p class="wb-lead">Поставь каждой из шести сфер честную оценку от 1 до 10 по тому, как дела обстоят сейчас.</p>
+
+            <div class="sphere-grid">
+              <div class="sphere-item">
+                <div class="sphere-top">
+                  <label class="sphere-name" for="sp_career">Карьера</label>
+                  <span class="sphere-score" id="sp_career_val">6 / 10</span>
+                </div>
+                <input class="range-input" id="sp_career" data-wb="sp_career" type="range" min="1" max="10" step="1" value="6">
+              </div>
+              <div class="sphere-item">
+                <div class="sphere-top">
+                  <label class="sphere-name" for="sp_finance">Финансы</label>
+                  <span class="sphere-score" id="sp_finance_val">6 / 10</span>
+                </div>
+                <input class="range-input" id="sp_finance" data-wb="sp_finance" type="range" min="1" max="10" step="1" value="6">
+              </div>
+              <div class="sphere-item">
+                <div class="sphere-top">
+                  <label class="sphere-name" for="sp_health">Здоровье</label>
+                  <span class="sphere-score" id="sp_health_val">6 / 10</span>
+                </div>
+                <input class="range-input" id="sp_health" data-wb="sp_health" type="range" min="1" max="10" step="1" value="6">
+              </div>
+              <div class="sphere-item">
+                <div class="sphere-top">
+                  <label class="sphere-name" for="sp_rel">Отношения</label>
+                  <span class="sphere-score" id="sp_rel_val">6 / 10</span>
+                </div>
+                <input class="range-input" id="sp_rel" data-wb="sp_rel" type="range" min="1" max="10" step="1" value="6">
+              </div>
+              <div class="sphere-item">
+                <div class="sphere-top">
+                  <label class="sphere-name" for="sp_growth">Личностный рост</label>
+                  <span class="sphere-score" id="sp_growth_val">6 / 10</span>
+                </div>
+                <input class="range-input" id="sp_growth" data-wb="sp_growth" type="range" min="1" max="10" step="1" value="6">
+              </div>
+              <div class="sphere-item">
+                <div class="sphere-top">
+                  <label class="sphere-name" for="sp_joy">Радость и энергия</label>
+                  <span class="sphere-score" id="sp_joy_val">6 / 10</span>
+                </div>
+                <input class="range-input" id="sp_joy" data-wb="sp_joy" type="range" min="1" max="10" step="1" value="6">
+              </div>
+            </div>
+
+            <div class="wb-two-col">
+              <div class="field-group">
+                <label class="field-label" for="s2_focus">Каким двум сферам стоит уделить больше всего внимания в 2027?</label>
+                <input class="text-input" id="s2_focus" data-wb="s2_focus" type="text" placeholder="Например: Здоровье и Финансы">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="s2_lever">Перемены в какой сфере сильнее всего подтянут остальные?</label>
+                <input class="text-input" id="s2_lever" data-wb="s2_lever" type="text" placeholder="Одна точка главного рычага">
+              </div>
+            </div>
+          </article>
+
+          <!-- Раздел 3 -->
+          <article class="wb-card" data-step="3">
+            <div class="wb-step-head">
+              <span class="wb-step-tag">Раздел 3 из 8</span>
+            </div>
+            <h2>Выбери главную цель на год</h2>
+            <p class="wb-lead">Наверняка у тебя с десяток целей. Достижение какой одной из них сделает 2027 год по-настоящему значимым? Сформулируй её как можно точнее.</p>
+
+            <div class="field-group">
+              <label class="field-label" for="s3_goal">Моя главная цель на 2027 год:</label>
+              <input class="text-input" id="s3_goal" data-wb="s3_goal" type="text" placeholder="Закончи фразу максимально конкретно...">
+            </div>
+
+            <div class="wb-two-col">
+              <div class="field-group">
+                <label class="field-label" for="s3_why">Почему это важно для меня?</label>
+                <textarea class="text-area" id="s3_why" data-wb="s3_why" placeholder="Зачем мне это на самом деле?"></textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="s3_done">Как я пойму, что цель достигнута?</label>
+                <textarea class="text-area" id="s3_done" data-wb="s3_done" placeholder="Понятный признак или точный результат"></textarea>
+              </div>
+            </div>
+            <div class="field-group" style="margin-top: 14px;">
+              <label class="field-label" for="s3_time">На что мне нужно будет найти время?</label>
+              <input class="text-input" id="s3_time" data-wb="s3_time" type="text" placeholder="Какие регулярные действия потребуют слотов в неделе?">
+            </div>
+          </article>
+
+          <!-- Раздел 4 -->
+          <article class="wb-card" data-step="4">
+            <div class="wb-step-head">
+              <span class="wb-step-tag">Раздел 4 из 8</span>
+              <span class="wb-save-note" id="list27Count">Заполнено: 0 из 27</span>
+            </div>
+            <h2>Список «27 вещей, которые я хочу сделать в 2027 году»</h2>
+            <p class="wb-lead">Не ограничивайся работой и деньгами. Осознанно выбирай, что читать и чему уделять свободное время в новом году.</p>
+
+            <div class="wb-hints">
+              <div>• Где я хочу побывать?</div>
+              <div>• Чему я хочу научиться?</div>
+              <div>• От каких аккаунтов я хочу отписаться?</div>
+              <div>• У каких авторов я хочу учиться?</div>
+              <div>• Какой личной цели я хочу достичь?</div>
+              <div>• Как сделать так, чтобы время в сети шло мне на пользу?</div>
+            </div>
+
+            <div class="list27-grid" id="list27Grid"></div>
+          </article>
+
+          <!-- Раздел 5 -->
+          <article class="wb-card" data-step="5">
+            <div class="wb-step-head">
+              <span class="wb-step-tag">Раздел 5 из 8</span>
+            </div>
+            <h2>Реши, что оставишь в прошлом</h2>
+            <p class="wb-lead">Чтобы новый год стал лучше, сначала освободи место для того, что действительно важно. Выбери три привычки, от которых хочешь избавиться.</p>
+
+            <div class="chip-row" data-stop="true">
+              <button type="button" class="chip-btn">Бездумно листать ленту</button>
+              <button type="button" class="chip-btn">Совершать спонтанные покупки</button>
+              <button type="button" class="chip-btn">Постоянно откладывать дела на потом</button>
+              <button type="button" class="chip-btn">Сравнивать свои успехи с чужими</button>
+              <button type="button" class="chip-btn">Соглашаться на всё подряд</button>
+              <button type="button" class="chip-btn">Бросать начатое на полпути</button>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="s6_stop1">В 2027 году я перестану (1):</label>
+              <input class="text-input" id="s6_stop1" data-wb="s6_stop1" type="text" placeholder="Первая привычка на вылет">
+            </div>
+            <div class="wb-two-col">
+              <div class="field-group">
+                <label class="field-label" for="s6_stop2">В 2027 году я перестану (2):</label>
+                <input class="text-input" id="s6_stop2" data-wb="s6_stop2" type="text" placeholder="Вторая привычка на вылет">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="s6_stop3">В 2027 году я перестану (3):</label>
+                <input class="text-input" id="s6_stop3" data-wb="s6_stop3" type="text" placeholder="Третья привычка на вылет">
+              </div>
+            </div>
+          </article>
+
+          <!-- Раздел 6 -->
+          <article class="wb-card" data-step="6">
+            <div class="wb-step-head">
+              <span class="wb-step-tag">Раздел 6 из 8</span>
+            </div>
+            <h2>Выбери главную привычку</h2>
+            <p class="wb-lead">Когда место в графике освободилось, добавь одну регулярную привычку, которая заметно облегчит жизнь. Нажми на идею ниже или впиши свою.</p>
+
+            <div class="chip-row" data-fill="s5_habit">
+              <button type="button" class="chip-btn">Гулять по утрам</button>
+              <button type="button" class="chip-btn">Читать перед сном</button>
+              <button type="button" class="chip-btn">Тренироваться 3 раза в неделю</button>
+              <button type="button" class="chip-btn">С вечера планировать следующий день</button>
+              <button type="button" class="chip-btn">Каждый месяц откладывать деньги</button>
+              <button type="button" class="chip-btn">Вовремя ложиться спать</button>
+            </div>
+
+            <div class="wb-two-col">
+              <div class="field-group">
+                <label class="field-label" for="s5_habit">Моя главная привычка на 2027 год:</label>
+                <input class="text-input" id="s5_habit" data-wb="s5_habit" type="text" placeholder="Одна ключевая привычка">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="s5_min">Минимум, который мне по силам в трудный день:</label>
+                <input class="text-input" id="s5_min" data-wb="s5_min" type="text" placeholder="Например: пройти хотя бы 10 минут или прочитать 3 страницы">
+              </div>
+            </div>
+            <div class="wb-note">Заранее заданный минимум помогает не бросать привычку после первого сбоя или усталого дня.</div>
+          </article>
+
+          <!-- Раздел 7 -->
+          <article class="wb-card" data-step="7">
+            <div class="wb-step-head">
+              <span class="wb-step-tag">Раздел 7 из 8</span>
+            </div>
+            <h2>Поставь цель на каждый квартал</h2>
+            <p class="wb-lead">Разбей путь к главной цели на четыре понятных этапа. В течение года план всегда можно скорректировать.</p>
+
+            <div class="quarter-edit-grid">
+              <div class="quarter-edit-box">
+                <div class="quarter-edit-head">1-й квартал · Январь - Март</div>
+                <label class="quarter-edit-q" for="s7_q1">С чего я хочу начать?</label>
+                <textarea class="text-area" id="s7_q1" data-wb="s7_q1" placeholder="Первый спокойный шаг зимы и начала весны"></textarea>
+              </div>
+              <div class="quarter-edit-box">
+                <div class="quarter-edit-head">2-й квартал · Апрель - Июнь</div>
+                <label class="quarter-edit-q" for="s7_q2">В чём я хочу продвинуться?</label>
+                <textarea class="text-area" id="s7_q2" data-wb="s7_q2" placeholder="Главное движение весны и начала лета"></textarea>
+              </div>
+              <div class="quarter-edit-box">
+                <div class="quarter-edit-head">3-й квартал · Июль - Сентябрь</div>
+                <label class="quarter-edit-q" for="s7_q3">Что я хочу улучшить?</label>
+                <textarea class="text-area" id="s7_q3" data-wb="s7_q3" placeholder="Закрепление и усиление того, что уже работает"></textarea>
+              </div>
+              <div class="quarter-edit-box">
+                <div class="quarter-edit-head">4-й квартал · Октябрь - Декабрь</div>
+                <label class="quarter-edit-q" for="s7_q4">Что я хочу довести до конца?</label>
+                <textarea class="text-area" id="s7_q4" data-wb="s7_q4" placeholder="С чем важно закрыть 2027 год"></textarea>
+              </div>
+            </div>
+          </article>
+
+          <!-- Раздел 8 -->
+          <article class="wb-card" data-step="8">
+            <div class="wb-step-head">
+              <span class="wb-step-tag">Раздел 8 из 8</span>
+            </div>
+            <h2>Распиши год по месяцам</h2>
+            <p class="wb-lead">Выбери для каждого месяца одну главную задачу и три приоритета. Необязательно продумывать всё до мелочей - начни с января, а остальные месяцы можно заполнить позже.</p>
+
+            <div class="month-tabs" id="monthTabs"></div>
+            <div id="monthPanels"></div>
+          </article>
+
+          <!-- Последний шаг -->
+          <article class="wb-card" data-step="9">
+            <div class="wb-step-head">
+              <span class="wb-step-tag">Последний шаг</span>
+            </div>
+            <h2>Внеси планы в календарь</h2>
+            <p class="wb-lead">Перечитай свои записи и выбери конкретные даты для самых важных дел. План остаётся просто списком, пока у него нет места в расписании.</p>
+
+            <div class="cal-list" id="calList">
+              <div class="cal-row">
+                <input class="cal-check" type="checkbox" id="cal_c1" data-wb="cal_c1" aria-label="Отметить перенос тренировок">
+                <input class="text-input" type="text" id="cal_t1" data-wb="cal_t1" value="Тренировки или движение">
+                <input class="text-input cal-date" type="text" id="cal_d1" data-wb="cal_d1" value="пн, ср, пт">
+              </div>
+              <div class="cal-row">
+                <input class="cal-check" type="checkbox" id="cal_c2" data-wb="cal_c2" aria-label="Отметить перенос проверки бюджета">
+                <input class="text-input" type="text" id="cal_t2" data-wb="cal_t2" value="Проверить бюджет и расходы">
+                <input class="text-input cal-date" type="text" id="cal_d2" data-wb="cal_d2" value="последнее воскресенье месяца">
+              </div>
+              <div class="cal-row">
+                <input class="cal-check" type="checkbox" id="cal_c3" data-wb="cal_c3" aria-label="Отметить перенос завершения курса или проекта">
+                <input class="text-input" type="text" id="cal_t3" data-wb="cal_t3" value="Закончить важный курс или проект">
+                <input class="text-input cal-date" type="text" id="cal_d3" data-wb="cal_d3" value="30 марта">
+              </div>
+              <div class="cal-row">
+                <input class="cal-check" type="checkbox" id="cal_c4" data-wb="cal_c4" aria-label="Отметить перенос поездки">
+                <input class="text-input" type="text" id="cal_t4" data-wb="cal_t4" value="Отправиться в поездку">
+                <input class="text-input cal-date" type="text" id="cal_d4" data-wb="cal_d4" value="в июне">
+              </div>
+              <div class="cal-row">
+                <input class="cal-check" type="checkbox" id="cal_c5" data-wb="cal_c5" aria-label="Отметить перенос сверки целей">
+                <input class="text-input" type="text" id="cal_t5" data-wb="cal_t5" value="Свериться с целями на год">
+                <input class="text-input cal-date" type="text" id="cal_d5" data-wb="cal_d5" value="в последний день месяца">
+              </div>
+            </div>
+
+            <div class="wb-note">Найди время для того, что тебе важно. Пусть для твоих планов найдётся место в повседневной жизни.</div>
+          </article>
         </div>
 
         <div class="prompt-card">
           <div class="prompt-head">
             <div>
-              <h2 class="panel-title" style="margin-bottom: 4px;">3. Готовый промпт-интервью для ChatGPT (с твоими цифрами)</h2>
-              <p style="font-size: 14.5px; color: var(--ink-2);">Цифры из калькулятора подставились автоматически. Скопируй текст, вставь в ChatGPT и ответь на 10 вопросов - получишь план действий на январь-март 2027.</p>
+              <h2 class="panel-title" style="margin-bottom: 4px;">Дополнительно: разбери свой план с ChatGPT</h2>
+              <p style="font-size: 14.5px; color: var(--ink-2);">Твои заполненные ответы уже подставлены в промпт ниже. Скопируй его в ChatGPT, чтобы проверить план на перегруз и получить мягкий старт на первые 4 недели января.</p>
             </div>
             <button type="button" class="btn btn-primary" id="copyPromptBtn">Скопировать промпт</button>
           </div>
@@ -176,8 +375,8 @@
 
         <div class="bridge-card">
           <div class="bridge-copy">
-            <h2>Если в твоём плане на 2027 упирается всё в регулярный поток заявок из блога</h2>
-            <p>На отдельной странице сайта я разобрал, как устроена моя система выпуска 60 фоновых Reels, 12 монтажей говорящей головы и 12 каруселей в месяц на компьютере через ChatGPT Codex, чтобы блог не съедал вечера.</p>
+            <h2>Если в списке дел на 2027 есть регулярный блог без съёмок по вечерам</h2>
+            <p>На отдельной странице сайта я показал, как устроена моя система выпуска коротких роликов и каруселей на компьютере через ChatGPT Codex, чтобы ведение соцсетей не забирало личное время.</p>
           </div>
           <a class="btn btn-noir track-traffic" href="../../traffic/">Открыть разбор системы</a>
         </div>
@@ -185,7 +384,7 @@
         <div class="tools-nav-bar" aria-label="Другие бесплатные инструменты">
           <a class="tool-mini-link current" href="../plan-2027/">
             <div class="tool-mini-tag">Инструмент 1</div>
-            <div class="tool-mini-title">ИИ-планер 2027: доход по кварталам</div>
+            <div class="tool-mini-title">Рабочая тетрадь: план на 2027 год</div>
           </a>
           <a class="tool-mini-link" href="../hour-2027/">
             <div class="tool-mini-tag">Инструмент 2</div>
@@ -217,6 +416,7 @@
 
   <script>
     (function () {
+      var STORAGE_KEY = 'bairbass_plan2027_wb_v1';
       var src = 'free_2027';
       try {
         var params = new URLSearchParams(window.location.search);
@@ -243,101 +443,226 @@
         a.addEventListener('click', function () { sendGoal('free_to_traffic'); });
       });
 
-      var fmt = function (n) { return Math.round(n).toLocaleString('ru-RU'); };
-      var incomeEl = document.getElementById('income');
-      var checkEl = document.getElementById('check');
-      var expensesEl = document.getElementById('expenses');
-      var taxEl = document.getElementById('tax');
-      var hoursEl = document.getElementById('hours');
-      var promptBox = document.getElementById('promptBox');
-
-      function recalc() {
-        var income = Math.max(10000, Number(incomeEl.value) || 0);
-        var check = Math.max(500, Number(checkEl.value) || 500);
-        var expenses = Math.max(0, Number(expensesEl.value) || 0);
-        var tax = Number(taxEl.value) || 0.08;
-        var hours = Math.max(5, Number(hoursEl.value) || 25);
-
-        document.getElementById('incomeVal').textContent = fmt(income) + ' ₽';
-        document.getElementById('checkVal').textContent = fmt(check) + ' ₽';
-        document.getElementById('expensesVal').textContent = fmt(expenses) + ' ₽';
-        document.getElementById('taxVal').textContent = Math.round(tax * 100) + '%';
-        document.getElementById('hoursVal').textContent = hours + ' ч/нед';
-
-        var gross = (income + expenses) / (1 - tax);
-        var sales = Math.ceil(gross / check);
-        var perWeek = (sales / 4.33).toFixed(1).replace('.', ',');
-        var perDay = (sales / 30).toFixed(1).replace('.', ',');
-        var hourRate = income / (hours * 4.33);
-
-        document.getElementById('salesMonth').textContent = fmt(sales) + ' / мес';
-        document.getElementById('salesSub').textContent = 'Примерно ' + perWeek + ' в неделю или ' + perDay + ' в день';
-        document.getElementById('grossMonth').textContent = fmt(gross) + ' ₽';
-        document.getElementById('hourValue').textContent = fmt(hourRate) + ' ₽/ч';
-
-        var qs = [
-          ['q1Val', 'q1Sales', 0.40],
-          ['q2Val', 'q2Sales', 0.65],
-          ['q3Val', 'q3Sales', 0.85],
-          ['q4Val', 'q4Sales', 1.00]
-        ];
-        qs.forEach(function (q) {
-          var qInc = income * q[2];
-          var qGross = (qInc + expenses) / (1 - tax);
-          var qSales = Math.ceil(qGross / check);
-          document.getElementById(q[0]).textContent = fmt(qInc) + ' ₽/мес';
-          document.getElementById(q[1]).textContent = fmt(qSales) + ' продаж/мес';
-        });
-
-        var verdictEl = document.getElementById('verdict');
-        if (sales >= 60) {
-          verdictEl.textContent = 'Нужно ' + fmt(sales) + ' продаж в месяц. Вручную обрабатывать такой поток сложно: на этот объём лучше сразу заложить автоворонку и регулярный контент.';
-        } else if (sales >= 15) {
-          verdictEl.textContent = 'Нужно ' + fmt(sales) + ' продаж в месяц при ' + hours + ' ч/нед. Главное ограничение здесь - стабильный приток новых обращений, чтобы не проваливаться между клиентами.';
-        } else {
-          verdictEl.textContent = 'Для цели достаточно ' + fmt(sales) + ' продаж в месяц с чеком ' + fmt(check) + ' ₽. Основной рычаг роста в 2027 - понятная упаковка и регулярный охват новой аудитории.';
-        }
-
-        promptBox.textContent =
-          'Ты - прагматичный бизнес-стратег. Проведи со мной структурированное интервью для плана на 2027 год.\n\n' +
-          'Мои исходные цифры:\n' +
-          '- Цель по чистому доходу к концу 2027: ' + fmt(income) + ' ₽ в месяц\n' +
-          '- Текущий ориентир среднего чека: ' + fmt(check) + ' ₽\n' +
-          '- Обязательные расходы: ' + fmt(expenses) + ' ₽ в месяц\n' +
-          '- Налоговая и комиссионная нагрузка: ' + Math.round(tax * 100) + '%\n' +
-          '- Необходимый объём: ' + fmt(sales) + ' продаж в месяц (оборот ' + fmt(gross) + ' ₽)\n' +
-          '- Лимит моего рабочего времени: ' + hours + ' часов в неделю\n\n' +
-          'Правила работы:\n' +
-          '1. Задай мне ровно 10 коротких вопросов по очереди (по 1-2 вопроса за сообщение): про мою нишу, что реально принесло деньги в 2026, где я слил время, какие активы уже есть и что мешает росту.\n' +
-          '2. После моих ответов собери жёсткий, реалистичный план на 1-й квартал 2027 (январь-март) с ориентиром ' + fmt(income * 0.4) + ' ₽/мес: 3 главных фокуса, от чего отказаться и план действий на первые 4 недели с учётом лимита ' + hours + ' часов в неделю.\n' +
-          '3. Не пиши общих мотивационных фраз. Опирайся только на цифры и реальные ограничения. Начни с первых двух вопросов.';
+      // Build 27 items grid
+      var list27Grid = document.getElementById('list27Grid');
+      for (var i = 1; i <= 27; i++) {
+        var wrap = document.createElement('div');
+        wrap.className = 'list27-item';
+        wrap.innerHTML =
+          '<span class="list27-num">' + i + '.</span>' +
+          '<input class="text-input" type="text" data-wb="w27_' + i + '" aria-label="Пункт ' + i + ' из 27" placeholder="Пункт ' + i + '">';
+        list27Grid.appendChild(wrap);
       }
 
-      document.querySelectorAll('.preset-row').forEach(function (row) {
-        var targetId = row.getAttribute('data-target');
-        var input = document.getElementById(targetId);
-        row.querySelectorAll('.preset-btn').forEach(function (btn) {
+      // Build 12 months tabs & panels
+      var months = [
+        'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+        'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+      ];
+      var monthTabs = document.getElementById('monthTabs');
+      var monthPanels = document.getElementById('monthPanels');
+      months.forEach(function (mName, idx) {
+        var mNum = idx + 1;
+        var tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = 'month-tab' + (idx === 0 ? ' active' : '');
+        tab.textContent = mName;
+        tab.setAttribute('data-month', String(mNum));
+        monthTabs.appendChild(tab);
+
+        var panel = document.createElement('div');
+        panel.className = 'month-panel' + (idx === 0 ? ' active' : '');
+        panel.setAttribute('data-month-panel', String(mNum));
+        panel.innerHTML =
+          '<div class="field-group">' +
+            '<label class="field-label" for="m' + mNum + '_main">' + mName + ': моя главная задача</label>' +
+            '<input class="text-input" id="m' + mNum + '_main" data-wb="m' + mNum + '_main" type="text" placeholder="Одна главная опора на ' + mName.toLowerCase() + '">' +
+          '</div>' +
+          '<div class="wb-two-col">' +
+            '<div class="field-group"><label class="field-label" for="m' + mNum + '_p1">Приоритет 1</label><input class="text-input" id="m' + mNum + '_p1" data-wb="m' + mNum + '_p1" type="text" placeholder="1."></div>' +
+            '<div class="field-group"><label class="field-label" for="m' + mNum + '_p2">Приоритет 2</label><input class="text-input" id="m' + mNum + '_p2" data-wb="m' + mNum + '_p2" type="text" placeholder="2."></div>' +
+          '</div>' +
+          '<div class="field-group" style="margin-top:10px;"><label class="field-label" for="m' + mNum + '_p3">Приоритет 3</label><input class="text-input" id="m' + mNum + '_p3" data-wb="m' + mNum + '_p3" type="text" placeholder="3."></div>';
+        monthPanels.appendChild(panel);
+      });
+
+      monthTabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('.month-tab');
+        if (!btn) return;
+        var m = btn.getAttribute('data-month');
+        monthTabs.querySelectorAll('.month-tab').forEach(function (t) { t.classList.toggle('active', t === btn); });
+        monthPanels.querySelectorAll('.month-panel').forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-month-panel') === m);
+        });
+      });
+
+      // Load saved state
+      var saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+      } catch (e) { saved = {}; }
+
+      var fields = Array.from(document.querySelectorAll('[data-wb]'));
+      fields.forEach(function (el) {
+        var key = el.getAttribute('data-wb');
+        if (Object.prototype.hasOwnProperty.call(saved, key)) {
+          if (el.type === 'checkbox') el.checked = Boolean(saved[key]);
+          else el.value = saved[key];
+        }
+      });
+
+      function val(key) {
+        var el = document.querySelector('[data-wb="' + key + '"]');
+        return el ? (el.value || '').trim() : '';
+      }
+
+      var sphereKeys = [
+        ['sp_career', 'Карьера'],
+        ['sp_finance', 'Финансы'],
+        ['sp_health', 'Здоровье'],
+        ['sp_rel', 'Отношения'],
+        ['sp_growth', 'Личностный рост'],
+        ['sp_joy', 'Радость и энергия']
+      ];
+
+      function updateUI(persist) {
+        var state = {};
+        fields.forEach(function (el) {
+          var key = el.getAttribute('data-wb');
+          state[key] = el.type === 'checkbox' ? el.checked : el.value;
+        });
+
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            document.getElementById('saveNote').textContent = 'Сохранено в браузере';
+          } catch (e) {}
+        }
+
+        // Spheres
+        var sum = 0;
+        var spLines = [];
+        sphereKeys.forEach(function (pair) {
+          var v = Number(val(pair[0])) || 6;
+          sum += v;
+          var badge = document.getElementById(pair[0] + '_val');
+          if (badge) badge.textContent = v + ' / 10';
+          spLines.push(pair[1] + ': ' + v + '/10');
+        });
+        document.getElementById('sphereAvg').textContent = 'Средняя оценка: ' + (sum / 6).toFixed(1).replace('.', ',') + ' из 10';
+
+        // 27 items count
+        var c27 = 0;
+        for (var j = 1; j <= 27; j++) {
+          if (val('w27_' + j)) c27++;
+        }
+        document.getElementById('list27Count').textContent = 'Заполнено: ' + c27 + ' из 27';
+
+        // Month filled dots
+        var anyMonth = false;
+        months.forEach(function (_, idx) {
+          var mNum = idx + 1;
+          var filled = Boolean(val('m' + mNum + '_main') || val('m' + mNum + '_p1') || val('m' + mNum + '_p2') || val('m' + mNum + '_p3'));
+          if (filled) anyMonth = true;
+          var tab = monthTabs.querySelector('[data-month="' + mNum + '"]');
+          if (tab) tab.classList.toggle('filled', filled);
+        });
+
+        // Overall progress across 9 steps
+        var done = 0;
+        if (val('s1_lesson') || val('s1_proud') || val('s1_mistake') || val('s1_moment') || val('s1_delayed') || val('s1_thanks')) done++;
+        if (val('s2_focus') || val('s2_lever')) done++;
+        if (val('s3_goal')) done++;
+        if (c27 > 0) done++;
+        if (val('s5_habit')) done++;
+        if (val('s6_stop1') || val('s6_stop2') || val('s6_stop3')) done++;
+        if (val('s7_q1') || val('s7_q2') || val('s7_q3') || val('s7_q4')) done++;
+        if (anyMonth) done++;
+        var anyCal = ['cal_c1','cal_c2','cal_c3','cal_c4','cal_c5'].some(function (k) {
+          var cb = document.querySelector('[data-wb="' + k + '"]');
+          return cb && cb.checked;
+        });
+        if (anyCal) done++;
+        document.getElementById('progressBadge').textContent = 'Заполнено: ' + done + ' из 9 шагов';
+
+        // Build ChatGPT prompt
+        var stops = [val('s6_stop1'), val('s6_stop2'), val('s6_stop3')].filter(Boolean);
+        var promptParts = [
+          'Ты - спокойный, практичный наставник по личному планированию. Помоги мне довести до ума мой план на 2027 год без мотивационных лозунгов и перегруза.',
+          '',
+          'Мои записи из рабочей тетради на 2027 год:',
+          '- Главный урок 2026: ' + (val('s1_lesson') || '[пока не заполнено]'),
+          '- Оценка 6 сфер жизни: ' + spLines.join(', '),
+          '- Две главные сферы внимания: ' + (val('s2_focus') || '[пока не заполнено]') + '; главный рычаг: ' + (val('s2_lever') || '[не указан]'),
+          '- Главная цель на 2027 год: ' + (val('s3_goal') || '[пока не заполнено]'),
+          '- Признак достижения цели: ' + (val('s3_done') || '[не указан]'),
+          '- Главная привычка: ' + (val('s5_habit') || '[не выбрана]') + ' (минимум на трудный день: ' + (val('s5_min') || 'не задан') + ')',
+          '- В 2027 году я перестану: ' + (stops.length ? stops.join('; ') : '[пока не выбрано]'),
+          '- Кварталы: Q1 - ' + (val('s7_q1') || '...') + ' | Q2 - ' + (val('s7_q2') || '...') + ' | Q3 - ' + (val('s7_q3') || '...') + ' | Q4 - ' + (val('s7_q4') || '...'),
+          '- Январь (главная задача): ' + (val('m1_main') || '[пока не заполнено]'),
+          '',
+          'Задача:',
+          '1. Проверь мой план на реалистичность: где я пытаюсь впихнуть слишком много, а где не хватает опоры?',
+          '2. Если ключевые поля выше пустые, сначала проведи со мной короткое интервью (по 2 вопроса за раз), чтобы заполнить пробелы.',
+          '3. Собери спокойный план на первые 4 недели января с учётом моей главной привычки и минимума на трудный день.'
+        ];
+        document.getElementById('promptBox').textContent = promptParts.join('\n');
+      }
+
+      fields.forEach(function (el) {
+        el.addEventListener('input', function () { updateUI(true); });
+        el.addEventListener('change', function () { updateUI(true); });
+      });
+
+      // Habit chips
+      document.querySelectorAll('[data-fill]').forEach(function (row) {
+        var target = document.getElementById(row.getAttribute('data-fill'));
+        row.querySelectorAll('.chip-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            row.querySelectorAll('.preset-btn').forEach(function (b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-            input.value = btn.getAttribute('data-val');
-            recalc();
+            if (!target) return;
+            target.value = btn.textContent.trim();
+            updateUI(true);
           });
         });
       });
 
-      [incomeEl, checkEl, expensesEl, taxEl, hoursEl].forEach(function (el) {
-        el.addEventListener('input', recalc);
-        el.addEventListener('change', recalc);
+      // Stop chips fill first empty slot of 3
+      document.querySelectorAll('[data-stop] .chip-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.textContent.trim();
+          var slots = ['s6_stop1', 's6_stop2', 's6_stop3'].map(function (id) { return document.getElementById(id); });
+          if (slots.some(function (s) { return s && s.value.trim() === text; })) return;
+          var empty = slots.find(function (s) { return s && !s.value.trim(); }) || slots[2];
+          if (empty) {
+            empty.value = text;
+            updateUI(true);
+          }
+        });
+      });
+
+      document.getElementById('printPlanBtn').addEventListener('click', function () {
+        window.print();
+      });
+
+      document.getElementById('resetPlanBtn').addEventListener('click', function () {
+        if (!window.confirm('Очистить все заполненные поля рабочей тетради?')) return;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        fields.forEach(function (el) {
+          if (el.type === 'range') el.value = '6';
+          else if (el.type === 'checkbox') el.checked = false;
+          else if (!el.id.startsWith('cal_')) el.value = '';
+        });
+        updateUI(false);
+        document.getElementById('saveNote').textContent = 'Тетрадь очищена';
       });
 
       document.getElementById('copyPromptBtn').addEventListener('click', function () {
-        var text = promptBox.textContent;
+        var text = document.getElementById('promptBox').textContent;
         var status = document.getElementById('copyStatus');
         sendGoal('free_copy_prompt');
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
-            status.textContent = 'Промпт скопирован. Вставь его в ChatGPT и отвечай на вопросы.';
+            status.textContent = 'Промпт скопирован. Вставь его в ChatGPT, чтобы разобрать свой план.';
           }).catch(function () {
             status.textContent = 'Выдели текст промпта выше и скопируй его вручную.';
           });
@@ -346,7 +671,7 @@
         }
       });
 
-      recalc();
+      updateUI(false);
     })();
   </script>
 </body>
