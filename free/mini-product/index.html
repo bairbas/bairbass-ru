@@ -1,1 +1,466 @@
-<!-- init -->
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как эксперту собрать свой мини-продукт с ИИ за выходные - Баир Очиров</title>
+  <meta name="description" content="Бесплатная пошаговая инструкция и 5 рабочих промптов для ChatGPT: как эксперту выбрать узкую идею, собрать мини-продукт за выходные, подключить оплату с автовыдачей и запустить трафик.">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../tools.css">
+  <style>
+    .mp-filter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0 26px;
+    }
+    .mp-filter-card {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .mp-filter-num {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .mp-filter-card h3 {
+      font-size: 16px;
+      line-height: 1.3;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .mp-filter-card p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      margin: 0;
+    }
+    .mp-step-note {
+      background: var(--paper-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 15px;
+      margin: 12px 0 14px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+    .mp-step-note strong {
+      color: var(--ink);
+    }
+    @media (max-width: 780px) {
+      .mp-filter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115248136', 'ym');
+    ym(115248136, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115248136" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">BB</span>
+        <span>bairbass.ru</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="../../">На главную</a>
+        <a href="../plan-2027/">План 2027</a>
+        <a href="../ai-kit/">ИИ-набор</a>
+        <a href="../../traffic/" class="track-traffic">Система контента</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="tool-hero">
+        <span class="eyebrow">Бесплатная инструкция · 5 шагов и промпты</span>
+        <h1>Как эксперту собрать свой мини-продукт с ИИ за выходные</h1>
+        <p>Пошаговый маршрут от выбора узкой идеи до готового файла, автовыдачи в Telegram и первых заявок. Выбери свою нишу и формат ниже: твои параметры сразу подставятся во все 5 промптов. Работает с телефона без регистрации.</p>
+      </section>
+
+      <section class="tool-section">
+        <div class="kit-selector-card">
+          <h2 class="panel-title">1. Выбери свою нишу</h2>
+          <div class="kit-grid" id="nicheGrid">
+            <button type="button" class="kit-choice active" data-niche="psych">Психолог, коуч, наставник</button>
+            <button type="button" class="kit-choice" data-niche="fit">Фитнес, здоровье, нутрициология</button>
+            <button type="button" class="kit-choice" data-niche="beauty">Бьюти-мастер, стилист, уход</button>
+            <button type="button" class="kit-choice" data-niche="edu">Репетитор и преподаватель</button>
+            <button type="button" class="kit-choice" data-niche="law">Юрист, финансы, бухгалтерия</button>
+            <button type="button" class="kit-choice" data-niche="digital">Маркетинг, дизайн, услуги</button>
+          </div>
+
+          <h2 class="panel-title">2. Какой формат мини-продукта собираешь?</h2>
+          <div class="kit-task-row" id="formatRow">
+            <button type="button" class="kit-choice active" data-format="workbook">Рабочая тетрадь / PDF-гайд</button>
+            <button type="button" class="kit-choice" data-format="calc">Шаблон таблицы / калькулятор</button>
+            <button type="button" class="kit-choice" data-format="kit">Набор шаблонов и промптов</button>
+            <button type="button" class="kit-choice" data-format="challenge">Челлендж / трекер на 14-30 дней</button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="customTopic">Уточни свою специализацию и главную боль клиента (необязательно - сразу попадёт в промпты)</label>
+            <input class="text-input" id="customTopic" type="text" placeholder="Например: семейный психолог, выгорание мам; или фитнес дома после 35 лет">
+          </div>
+        </div>
+
+        <h2 class="panel-title" style="margin-top: 8px;">Проверка идеи перед стартом: три вопроса</h2>
+        <div class="mp-filter-grid">
+          <div class="mp-filter-card">
+            <div class="mp-filter-num">Проверка 01</div>
+            <h3>Он для одного конкретного человека?</h3>
+            <p>«Гайд для женщин» почти не покупают. «Меню на неделю для мам малоежек» или «План восстановления спины для офисных» разбирают сразу.</p>
+          </div>
+          <div class="mp-filter-card">
+            <div class="mp-filter-num">Проверка 02</div>
+            <h3>Есть повод забрать его сейчас?</h3>
+            <p>Привяжи продукт к острой повторяющейся задаче этой недели или к сезону: январский старт, отчётность, экзамены, подготовка к отпуску.</p>
+          </div>
+          <div class="mp-filter-card">
+            <div class="mp-filter-num">Проверка 03</div>
+            <h3>Он помогает что-то СДЕЛАТЬ?</h3>
+            <p>Люди платят за сэкономленное время и готовый шаг за 15-60 минут, а не за ещё одну длинную лекцию с теорией.</p>
+          </div>
+        </div>
+
+        <div class="kit-results-head">
+          <div>
+            <h2 class="panel-title" style="margin-bottom: 4px;" id="guideHeading">Пошаговый план сборки: 5 шагов и 5 промптов</h2>
+            <p style="font-size: 14.5px; color: var(--ink-2);" id="guideSub">Проходи шаги по порядку в одном чате ChatGPT: каждый следующий промпт опирается на результат предыдущего.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="copyAllBtn">Скопировать все 5 промптов</button>
+        </div>
+        <div class="copy-status" id="copyAllStatus" aria-live="polite" style="margin-bottom: 12px;"></div>
+
+        <div class="kit-prompts-list" id="stepsList"></div>
+
+        <div class="bridge-card">
+          <div class="bridge-copy">
+            <h2>Собрать мини-продукт можно за выходные. Дальше всё упирается в трафик</h2>
+            <p>Без ежедневного потока новых зрителей даже сильный мини-продукт просто лежит в закреплённых. На отдельной странице я разобрал свою систему регулярного контента на компьютере через ChatGPT Codex (60 фоновых Reels без съёмки, 12 монтажей говорящей головы и 12 каруселей в месяц) и показал живые цифры четырёх аккаунтов.</p>
+          </div>
+          <a class="btn btn-noir track-traffic" href="../../traffic/">Открыть разбор системы трафика</a>
+        </div>
+
+        <div class="tools-nav-bar" aria-label="Другие бесплатные инструменты">
+          <a class="tool-mini-link" href="../plan-2027/">
+            <div class="tool-mini-tag">Инструмент 1</div>
+            <div class="tool-mini-title">Рабочая тетрадь: план на 2027 год</div>
+          </a>
+          <a class="tool-mini-link current" href="../mini-product/">
+            <div class="tool-mini-tag">Инструмент 2</div>
+            <div class="tool-mini-title">Инструкция: мини-продукт с ИИ за выходные</div>
+          </a>
+          <a class="tool-mini-link" href="../ai-kit/">
+            <div class="tool-mini-tag">Инструмент 3</div>
+            <div class="tool-mini-title">ИИ-набор: 5 промптов под профессию</div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <div>Автор: Очиров Баир Басангович (@bairbass), <a href="mailto:bairbas@yandex.ru">bairbas@yandex.ru</a>, Telegram @mindbair</div>
+        <div class="footer-links">
+          <a href="../../">На главную</a>
+          <a href="../../traffic/" class="track-traffic">Разбор системы</a>
+          <a href="../../oferta/">Оферта</a>
+          <a href="../../privacy/">Политика ПДн</a>
+        </div>
+      </div>
+      <div class="meta-disclaimer">*Instagram и Threads принадлежат компании Meta, признанной экстремистской и запрещённой на территории РФ.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var src = 'free_miniproduct';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var utm = (params.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 24);
+        if (utm) {
+          sessionStorage.setItem('bairbass_utm_source', utm);
+          src = utm;
+        } else {
+          src = sessionStorage.getItem('bairbass_utm_source') || 'free_miniproduct';
+          sessionStorage.setItem('bairbass_utm_source', src);
+        }
+      } catch (e) {}
+
+      function sendGoal(name) {
+        try {
+          if (typeof window.ym === 'function') {
+            window.ym(115248136, 'reachGoal', name, { utm_source: src });
+          }
+        } catch (e) {}
+      }
+      sendGoal('free_open_miniproduct');
+
+      document.querySelectorAll('.track-traffic').forEach(function (a) {
+        a.addEventListener('click', function () { sendGoal('free_to_traffic'); });
+      });
+
+      var NICHES = {
+        psych: {
+          label: 'Психолог / коуч / наставник',
+          roleText: 'психолог, коуч или наставник',
+          examples: 'рабочая тетрадь по выходу из выгорания, набор вопросов для разбора тревоги, трекер личных границ на 14 дней'
+        },
+        fit: {
+          label: 'Фитнес / здоровье / нутрициология',
+          roleText: 'фитнес-тренер или специалист по питанию и здоровью',
+          examples: 'конструктор ужинов на неделю за 15 минут, план домашних тренировок без инвентаря для занятых, трекер восстановления спины'
+        },
+        beauty: {
+          label: 'Бьюти-мастер / стилист',
+          roleText: 'бьюти-мастер, косметолог или стилист',
+          examples: 'гид по домашнему уходу под конкретный тип кожи/волос, капсула гардероба на сезон, таблица расчёта себестоимости для мастеров'
+        },
+        edu: {
+          label: 'Репетитор / преподаватель',
+          roleText: 'репетитор или онлайн-преподаватель',
+          examples: 'тренажёр сложных заданий к экзамену, план подготовки за 60 дней, сборник готовых фраз и карточек на каждый день'
+        },
+        law: {
+          label: 'Юрист / финансы / бухгалтерия',
+          roleText: 'юрист, бухгалтер или финансовый консультант',
+          examples: 'таблица учёта доходов и налогов для самозанятого, пакет готовых договоров и актов, инструкция по налоговому вычету'
+        },
+        digital: {
+          label: 'Маркетинг / дизайн / услуги',
+          roleText: 'специалист по маркетингу, дизайну или онлайн-услугам',
+          examples: 'набор шаблонов коммерческого предложения, таблица расчёта цены услуг, чек-лист аудита профиля перед запуском'
+        }
+      };
+
+      var FORMATS = {
+        workbook: {
+          label: 'Рабочая тетрадь / PDF-гайд',
+          formatText: 'рабочая тетрадь или пошаговый PDF-гайд на 8-15 страниц с заданиями и примерами'
+        },
+        calc: {
+          label: 'Шаблон таблицы / калькулятор',
+          formatText: 'готовый шаблон Google-таблицы или интерактивный калькулятор с формулами и короткой инструкцией'
+        },
+        kit: {
+          label: 'Набор шаблонов и промптов',
+          formatText: 'прикладной набор готовых шаблонов, скриптов или промптов, которые клиент копирует в работу за 10 минут'
+        },
+        challenge: {
+          label: 'Челлендж / трекер на 14-30 дней',
+          formatText: 'пошаговый трекер или мини-челлендж на 14-30 дней с коротким действием на 10 минут в день'
+        }
+      };
+
+      var currentNiche = 'psych';
+      var currentFormat = 'workbook';
+      var topicInput = document.getElementById('customTopic');
+      var stepsList = document.getElementById('stepsList');
+      var guideHeading = document.getElementById('guideHeading');
+      var copyAllStatus = document.getElementById('copyAllStatus');
+      var lastBuilt = [];
+
+      function buildSteps() {
+        var n = NICHES[currentNiche];
+        var f = FORMATS[currentFormat];
+        var custom = (topicInput.value || '').trim();
+        var who = custom ? (n.roleText + ' (' + custom + ')') : n.roleText;
+
+        guideHeading.textContent = 'План сборки: ' + n.label + ' · ' + f.label;
+
+        return [
+          {
+            num: 'Шаг 1 из 5 · 15 минут',
+            title: 'Выбери одну узкую идею с понятным результатом',
+            why: 'Главная ошибка на старте - делать большой курс «обо всём». Мини-продукт за 990-2 490 ₽ должен закрывать одну конкретную задачу за 15-60 минут.',
+            note: '<strong>Как работать на этом шаге:</strong> вставь промпт ниже в ChatGPT, посмотри 5 вариантов и выбери ровно один - тот, который твой клиент может применить в тот же вечер. Примеры в твоей нише: ' + n.examples + '.',
+            text: 'Выступи как продуктолог цифровых мини-продуктов.\n' +
+              'Я - ' + who + '.\n' +
+              'Я хочу собрать за выходные недорогой цифровой мини-продукт (чек 990-2 490 ₽) в формате: ' + f.formatText + '.\n\n' +
+              'Предложи 5 узких идей мини-продукта под реальные боли моих клиентов. Для каждой идеи укажи:\n' +
+              '1. Для какого одного конкретного человека он сделан (без широких ярлыков вроде «для всех»).\n' +
+              '2. Какую конкретную задачу клиент решит за 15-60 минут после покупки.\n' +
+              '3. Почему ему нужен этот продукт прямо сейчас.\n' +
+              '4. Короткое понятное название без штампов.\n\n' +
+              'В конце выдели 1 самый сильный вариант и объясни, почему стоит начать именно с него.'
+          },
+          {
+            num: 'Шаг 2 из 5 · 60-90 минут',
+            title: 'Достань свой реальный опыт через интервью с ИИ и собери черновик',
+            why: 'Если просто попросить ChatGPT «напиши гайд», выйдет сухая энциклопедия из интернета. Чтобы продукт реально покупали и советовали, внутри должен быть твой практический метод.',
+            note: '<strong>Как работать на этом шаге:</strong> ответь на 7 вопросов ChatGPT голосом (диктовкой на телефоне - это займёт 10 минут), и только потом попроси собрать полный черновик.',
+            text: 'Я выбрал(а) идею мини-продукта: [вставь выбранную идею из Шага 1].\n' +
+              'Я - ' + who + '. Формат: ' + f.formatText + '.\n\n' +
+              'Сначала НЕ пиши текст продукта. Задай мне ровно 7 коротких вопросов про мой реальный опыт: типичные ошибки клиентов, какие 3-5 шагов дают быстрый результат, какие примеры из практики стоит включить и чего делать нельзя.\n\n' +
+              'После того как я отвечу на вопросы:\n' +
+              '1. Собери пошаговую структуру мини-продукта (вступление на полстраницы, 4-6 рабочих блоков с примерами, итоговый чек-лист действий).\n' +
+              '2. Напиши живой черновик простым человеческим языком, без канцелярита и общих фраз.'
+          },
+          {
+            num: 'Шаг 3 из 5 · 60 минут',
+            title: 'Упакуй материал в чистый файл и проверь глазами новичка',
+            why: 'Дизайнер на старте не нужен. Аккуратный Google Документ (экспорт в PDF), Notion-страница, чистая Google-таблица или HTML-страница, сохранённая в PDF, выглядят профессионально, если соблюдать воздух и читаемые заголовки.',
+            note: '<strong>Как работать на этом шаге:</strong> используй промпт ниже, чтобы превратить черновик в готовую вёрстку с понятными блоками действий и убрать лишнюю воду.',
+            text: 'Вот готовый черновик моего мини-продукта для аудитории (' + who + '):\n' +
+              '[вставь текст черновика]\n\n' +
+              'Отредактируй его под финальную упаковку (' + f.formatText + '):\n' +
+              '1. Убери воду, длинные вводные и шаблонные обороты нейросетей.\n' +
+              '2. Разбей каждый раздел на короткие абзацы, списки и понятные блоки «Что сделать прямо сейчас».\n' +
+              '3. Предложи обложку (заголовок + 1 строка подзаголовка) и краткую памятку «Как пройти этот материал за 30 минут» на первую страницу.\n' +
+              '4. Выдай 5 вопросов от лица новичка, который мог застрять на каком-то шаге, и короткие ответы на них.'
+          },
+          {
+            num: 'Шаг 4 из 5 · 1 вечер',
+            title: 'Подключи легальную оплату и автоматическую выдачу в Telegram',
+            why: 'Мини-продукт должен продаваться без твоего личного участия в переписках. Базовая рабочая связка: закрытый Telegram-канал с файлами + бот автовыдачи (Salebot / BotHelp) + платёжный сервис для самозанятого или ИП (ЮKassa / Robokassa / Prodamus) + простая оферта.',
+            note: '<strong>Как работать на этом шаге:</strong> загрузи готовый файл в закрытый Telegram-канал, подключи к нему бота, а тексты для страницы описания и сообщений бота собери промптом ниже.',
+            text: 'Помоги упаковать описание и тексты выдачи для моего мини-продукта.\n' +
+              'Моя ниша: ' + who + '.\n' +
+              'Продукт: [название, формат, цена, например 1 290 ₽].\n' +
+              'Главный результат клиента: [что получит за 15-60 минут].\n\n' +
+              'Напиши без рекламных штампов, капслока и искусственного давления:\n' +
+              '1. Короткое описание продукта на 5-7 предложений для страницы на сайте (кому подойдёт, что внутри, что клиент сделает по шагам, кому НЕ подойдёт).\n' +
+              '2. Текст карточки товара в Telegram-боте перед оплатой (до 700 символов).\n' +
+              '3. Сообщение автовыдачи сразу после оплаты со ссылкой на закрытый канал и 3 первыми шагами.\n' +
+              '4. Одно спокойное напоминание через 24 часа тем, кто открыл описание и отложил выбор.'
+          },
+          {
+            num: 'Шаг 5 из 5 · главный этап после запуска',
+            title: 'Запусти постоянный поток зрителей (иначе продукт останется на полке)',
+            why: 'Собрать сам файл с ИИ сегодня реально за два вечера. Главная причина нулевых продаж - отсутствие ежедневного трафика. Чтобы продукт приносил оплаты стабильно, нужны регулярные Reels, карусели и посты по болям клиентов.',
+            note: '<strong>Важно по закону в РФ:</strong> в Instagram* и Threads не пиши в постах цены, скидки и призывы «купить» (ч. 10.7 ст. 5 ФЗ «О рекламе»). Делай полезные ролики и карусели с разбором боли и веди людей на бесплатный шаг или полезную статью на своём сайте.',
+            text: 'Я собрал(а) цифровой мини-продукт как ' + who + '.\n' +
+              'Тема продукта: [вставь название и главную боль, которую он решает].\n\n' +
+              'Составь контент-план на 10 публикаций для привлечения целевых зрителей (5 коротких Reels + 3 сохраняемые карусели + 2 ветки в Threads):\n' +
+              '1. Каждая тема начинается с острой, узнаваемой ситуации моего клиента (сильный хук в первые 2 секунды).\n' +
+              '2. Внутри - реальная польза или честный разбор ошибки, а не общие советы.\n' +
+              '3. В конце - мягкий информационный призыв забрать бесплатный полезный материал или перейти к разбору на сайте, БЕЗ цен, скидок и рекламных призывов «купить».'
+          }
+        ];
+      }
+
+      function render() {
+        lastBuilt = buildSteps();
+        stepsList.innerHTML = '';
+        copyAllStatus.textContent = '';
+
+        lastBuilt.forEach(function (item) {
+          var card = document.createElement('div');
+          card.className = 'kit-prompt-item';
+
+          var top = document.createElement('div');
+          top.className = 'kit-prompt-top';
+
+          var meta = document.createElement('div');
+          meta.innerHTML =
+            '<div class="kit-prompt-num"></div>' +
+            '<div class="kit-prompt-title"></div>' +
+            '<div class="kit-prompt-why"></div>';
+          meta.querySelector('.kit-prompt-num').textContent = item.num;
+          meta.querySelector('.kit-prompt-title').textContent = item.title;
+          meta.querySelector('.kit-prompt-why').textContent = item.why;
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'kit-copy-one';
+          btn.textContent = 'Скопировать промпт';
+          btn.addEventListener('click', function () {
+            sendGoal('free_copy_prompt');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(item.text).then(function () {
+                btn.textContent = 'Скопировано';
+                btn.classList.add('copied');
+                setTimeout(function () {
+                  btn.textContent = 'Скопировать промпт';
+                  btn.classList.remove('copied');
+                }, 1800);
+              }).catch(function () {});
+            }
+          });
+
+          top.appendChild(meta);
+          top.appendChild(btn);
+
+          var note = document.createElement('div');
+          note.className = 'mp-step-note';
+          note.innerHTML = item.note;
+
+          var box = document.createElement('div');
+          box.className = 'prompt-box';
+          box.textContent = item.text;
+
+          card.appendChild(top);
+          card.appendChild(note);
+          card.appendChild(box);
+          stepsList.appendChild(card);
+        });
+      }
+
+      document.getElementById('nicheGrid').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-niche]');
+        if (!btn) return;
+        currentNiche = btn.getAttribute('data-niche');
+        document.querySelectorAll('#nicheGrid [data-niche]').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        render();
+      });
+
+      document.getElementById('formatRow').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-format]');
+        if (!btn) return;
+        currentFormat = btn.getAttribute('data-format');
+        document.querySelectorAll('#formatRow [data-format]').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        render();
+      });
+
+      topicInput.addEventListener('input', render);
+
+      document.getElementById('copyAllBtn').addEventListener('click', function () {
+        var allText = lastBuilt.map(function (it, i) {
+          return '=== Шаг ' + (i + 1) + '. ' + it.title + ' ===\n' + it.text;
+        }).join('\n\n');
+        sendGoal('free_copy_prompt');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(allText).then(function () {
+            copyAllStatus.textContent = 'Все 5 промптов скопированы. Можно сохранить себе в заметки или вставлять по очереди в один чат ChatGPT.';
+          }).catch(function () {
+            copyAllStatus.textContent = 'Скопируй нужный промпт кнопкой на его карточке ниже.';
+          });
+        } else {
+          copyAllStatus.textContent = 'Скопируй нужный промпт кнопкой на его карточке ниже.';
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
