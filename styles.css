@@ -366,7 +366,7 @@ a { color: inherit; }
 .reviews-more p { font-size: 14.5px; color: var(--ink-2); margin: 0; }
 
 /* ===== CHANNELS & BACKGROUND GRID ===== */
-.channels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.channels-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .channel-card {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 14px; padding: 20px; text-decoration: none;
@@ -374,9 +374,71 @@ a { color: inherit; }
   transition: border-color 0.15s ease, transform 0.12s ease;
 }
 .channel-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.channel-card.primary-channel { border-color: var(--accent); background: var(--accent-soft); }
 .channel-name { font-weight: 800; font-size: 16px; }
 .channel-handle { font-size: 14px; font-weight: 700; color: var(--accent-dark); }
 .channel-desc { font-size: 13.5px; color: var(--ink-muted); }
+
+/* ===== SEGMENTS & SCHOOL PAGE ===== */
+.segments-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.segment-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+}
+.segment-card.featured { border: 2px solid var(--accent); background: var(--accent-soft); }
+.segment-card h3 {
+  font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17.5px;
+  line-height: 1.28; margin-bottom: 8px;
+}
+.segment-card p { font-size: 14.5px; color: var(--ink-2); margin-bottom: 10px; }
+.free-links-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
+.free-links-list a {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: 10px; background: var(--surface-warm);
+  border: 1px solid var(--border); text-decoration: none;
+  font-size: 13.8px; font-weight: 700; color: var(--ink);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.free-links-list a:hover { border-color: var(--accent); background: var(--accent-soft); }
+.free-links-list a span:last-child { color: var(--accent-dark); }
+
+.program-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.program-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px;
+}
+.program-week {
+  display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 800;
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--accent-dark); background: var(--accent-soft);
+  padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.program-card h3 {
+  font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17.5px;
+  line-height: 1.28; margin-bottom: 8px;
+}
+.program-card p { font-size: 14.5px; color: var(--ink-2); margin-bottom: 10px; }
+
+.fit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.fit-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px;
+}
+.fit-card.alt { background: var(--surface-warm); }
+.fit-card h3 {
+  font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px;
+  margin-bottom: 12px;
+}
+.school-bridge {
+  background: var(--surface-warm); border: 1px solid var(--border-strong);
+  border-radius: var(--radius); padding: 24px; margin-top: 28px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+}
+.school-bridge h3 {
+  font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 18px; margin-bottom: 6px;
+}
+.school-bridge p { font-size: 14.8px; color: var(--ink-2); max-width: 580px; margin: 0; }
 
 /* ===== ARTICLE / TRAFFIC LANDING PAGE ===== */
 .article-hero {
@@ -462,7 +524,7 @@ a { color: inherit; }
 @media (max-width: 820px) {
   .hero-grid, .feature-noir, .product-card.bundle { grid-template-columns: 1fr; }
   .stats-strip, .timeline-grid { grid-template-columns: repeat(2, 1fr); }
-  .cases-grid, .products-grid, .channels-grid, .principles-grid, .reviews-grid { grid-template-columns: 1fr; }
+  .cases-grid, .products-grid, .channels-grid, .principles-grid, .reviews-grid, .segments-grid, .program-grid, .fit-grid { grid-template-columns: 1fr; }
   .case-card.wide, .product-card.bundle { grid-column: span 1; }
   .portrait-card { max-width: 340px; }
   .nav-links { gap: 12px; }
